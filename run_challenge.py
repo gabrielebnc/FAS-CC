@@ -1,4 +1,4 @@
-"""Run a selectable CrowdNav strategy until the absolute simulation horizon."""
+"""Run the rule-based CrowdNav baseline until the absolute simulation horizon."""
 
 import argparse
 import os
@@ -7,29 +7,16 @@ import time
 import requests
 
 from UPISAS.exemplars.crowdnav import CrowdNav
-from UPISAS.strategies.my_strategy import (
-    BaselineStrategy,
-    FixedStrategy,
-    ReactiveStrategy,
-)
+from UPISAS.strategies.my_strategy import MyStrategy
 
 
 ENDPOINT = os.environ.get("CROWDNAV_ENDPOINT", "http://localhost:8080")
-POLL_INTERVAL = 1  # Seconds between monitoring requests.
+POLL_INTERVAL = 0.2  # Seconds between monitoring requests.
 RUN_STEPS = 10_000
-STRATEGIES = {
-    "baseline": BaselineStrategy,
-    "fixed": FixedStrategy,
-    "reactive": ReactiveStrategy,
-}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--strategy", choices=STRATEGIES, default="reactive",
-        help="Strategy to run (default: reactive).",
-    )
     parser.add_argument(
         "--steps", type=int, default=RUN_STEPS,
         help=f"Absolute final simulation tick (default: {RUN_STEPS}).",
@@ -40,14 +27,14 @@ def main(argv=None):
 
     exemplar = CrowdNav(ENDPOINT)
     exemplar.start_run()
-    strategy = STRATEGIES[args.strategy](exemplar)
+    strategy = MyStrategy(exemplar)
 
     last_step = None
     start_step = None
     start_trips = None
     start_overhead_total = None
 
-    print(f"Selected strategy: {args.strategy}", flush=True)
+    print("Selected strategy: rule-based", flush=True)
 
     while True:
         try:
@@ -61,7 +48,7 @@ def main(argv=None):
             if start_step is None:
                 start_step = step
                 start_trips = trips
-                start_overhead_total = trips * cumulative_average
+                start_overhead_total = (trips + 1) * cumulative_average
                 print(
                     f"Observing from step {start_step} through absolute tick {args.steps}.",
                     flush=True,
@@ -78,11 +65,11 @@ def main(argv=None):
                 interval_trips = trips - start_trips
                 print(f"\nMeasurement finished at step {step} "
                       f"({step - start_step} ticks observed).", flush=True)
-                print(f"Strategy: {args.strategy}", flush=True)
+                print("Strategy: rule-based", flush=True)
                 print(f"Completed trips during window: {interval_trips}", flush=True)
                 if interval_trips:
                     interval_average = (
-                        trips * cumulative_average - start_overhead_total
+                        (trips + 1) * cumulative_average - start_overhead_total
                     ) / interval_trips
                     print(f"Mean trip overhead during observed window (not the grading median): "
                           f"{interval_average:.6f}", flush=True)
