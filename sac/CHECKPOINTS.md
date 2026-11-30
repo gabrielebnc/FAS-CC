@@ -1,5 +1,37 @@
 # CrowdNav SAC checkpoints
 
+## 200-window CC2 trial with negative median cost
+
+This fresh trial uses the literal CC2 scenario in `wiki/cc2-grid.md`, with simulator seeds starting at 1301. The target increases from 750 to 900 at tick 2,000. Edges `2788#0`, `-2788#0`, `gneE35` and `-gneE35` are slowed to 1 m/s at tick 3,000 and restored to 25 m/s at tick 7,000. The scenario retains the supplied runtime-added-car trip clock behavior. Each episode lasts 10,000 ticks.
+
+The user selected median overhead, fixed freshness cutoff 1,000 and actor rerouting bounds of 10–150 ticks. The two learned actions are exploration and rerouting. Exploration is linear, `0.1 * (u + 1) / 2`, across 0–10%. Rerouting uses the existing logarithmic interpolation with midpoint 60. The controller confirms the fixed cutoff before collecting observations and includes it in subsequent commands. All seven state features follow the previous median attempt.
+
+The reward is `-median_after / overhead_scale - throughput_weight * max(0, 1 - completion_rate_after / rate_floor)`. The frozen overhead scale is 2.313854565302731. Empty windows receive the capped overhead cost of 30 divided by this scale plus the throughput penalty. Initial automatic entropy is 0.1. Standard SB3 critics consume the raw normalized action coordinates.
+
+The first 32 transitions cover the Cartesian grid of exploration `{0, 0.01, 0.05, 0.1}` and rerouting `{10, 30, 60, 150}` twice, in shuffled passes. The normalized schedule is saved to `warmup_schedule.json` and restored on resume. Learning starts at transition 33 with batch size 32 and four gradient updates per transition, giving 672 updates after 200 windows.
+
+Settlement is 2,400 ticks and the measurement interval is 600 ticks. Approximately 100 episodes and 1,000,000 simulation ticks collect 200 transitions. The background job audits median arithmetic, negative-overhead rewards, departure carryover, scenario events and fixed cutoff, then exports the actor. The full checkpoint is `experiments/sac-200-cc2-negative/checkpoint-000200/`, and the deployment bundle is `experiments/sac-200-cc2-negative-submission/`. Median deployment requires the trip-enabled CrowdNav API. Future comparisons should include fixed 0% exploration, 10-tick rerouting and cutoff 1,000, with both median and the published mean-based CC2 score reported.
+
+[Full training and deployment settings](SAC_SETTINGS_cc2_negative_200.json) · [Job log](experiments/sac-200-cc2-negative.log) · [Job status](experiments/sac-200-cc2-negative-job.json)
+
+The trial completed all 200 windows and 672 updates in 6 h 15 min. The exported model ID is `6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8`. Export passed 1,002 state checks with zero rounded-rerouting mismatches. Across 198 changed-routing windows, departure carryover was 0.217% and no window exceeded 8%.
+
+Held-out evaluation is configured in `experiments/comparison-cc2-negative-200/`: three fresh seeds (1501–1503), 10,000 ticks each, comparing fixed 0% exploration / 10-tick rerouting, the previous median SAC-200 and this new SAC-200. All runs use freshness cutoff 1,000 and the literal 750-to-900-car CC2 scenario. Both SAC policies retain their exported weights, action mappings and timing; they start at 0% exploration / 60-tick rerouting. The fixed policy starts at 0% / 10. The previous actor preserves the initial cutoff 1,000. Whole-run median is primary; the published mean-based CC2 score, ordinary mean, p95, completed trips, complaints and teleports are reported separately. Several training choices and the training scenario changed together, so this comparison does not isolate a single change. The background evaluation generates 1,200-by-1,200 PNG plots of median overhead and completed trips, as well as per-seed, phase and action CSV logs.
+
+## 200-window median-overhead attempt
+
+This fresh attempt starts at simulator seed 801 and uses the same 10,000-tick population-and-corridor scenario. Settlement is 2,400 ticks after application confirmation, followed by a 600-tick measurement window containing all completed smart-car trips. The first decision is around tick 3,200. Two training transitions fit each episode, giving approximately 100 episodes and 1,000,000 simulation ticks for 200 windows.
+
+The selected statistic is the exact median of individual trip overheads. It drives the reward, overhead state input and overhead-trend state input. Mean overhead remains a diagnostic. Median normalization is 2.313854565302731, calculated from 151,855 completed trips in the preceding training seeds 501–550. The seven inputs, corrected critic mapping, four gradient updates, initial automatic entropy 0.01, action ranges and throughput calibration are documented in the full settings file. A completed 200-window attempt has 672 gradient updates.
+
+The bundled CrowdNav adds a run identifier and sequential trip index to trip events, and a read-only `GET /monitor/trips` endpoint returns the exact trip-count interval used by monitoring. The controller validates counts and sums before computing the median. The end boundary stays fixed while trip delivery catches up. Median deployment requires this updated CrowdNav API alongside the five-file actor bundle.
+
+The 2,400-tick settlement is an empirical choice based on the blocked-road traces, whose virtual-boundary checks had 6.36% pooled departure carryover. Each new episode audits actual carryover and exact median arithmetic. The checkpoint will be saved to `experiments/sac-200-scenario-median/checkpoint-000200/`, with a deployable actor under `experiments/sac-200-scenario-median-submission/`.
+
+[Full settings](SAC_SETTINGS_scenario_median_200.json) · [Normalization evidence](experiments/median-normalization-calibration.json) · [Training log](experiments/sac-200-scenario-median.log) · [Job status](experiments/sac-200-scenario-median-job.json)
+
+The median attempt completed 200 windows and 672 updates across 100 episodes, seeds 801–900, totaling 1,000,000 simulation ticks. Export passed 1,002 parity checks with zero rounded-rerouting mismatches. Departure carryover was 2.28% across 194 changed-routing windows, and 15 windows exceeded 8%, giving 92.27% within the target. Its model ID is `747dba76a2a4177db71a9dde29df1098a3b91b40e0d29312ba59b1d26441eaac`. Fresh comparisons against fixed 0%/60 and the preceding mean-trained SAC-200 use seeds 1001–1003, ranking whole-run median overhead.
+
 ## 200-window disruption attempt with seven state inputs
 
 The new attempt uses fresh weights, simulator seeds beginning at 501, and fresh 10,000-tick episodes. Every episode increases the target population from 750 to 1,000 at tick 2,000, blocks the central corridor at tick 3,000 and reopens it at tick 7,000. SUMO retains its 120-second teleport setting.

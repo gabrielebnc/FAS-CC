@@ -10,6 +10,7 @@ from dataclasses import asdict, replace
 import hashlib
 import importlib.metadata
 import json
+import math
 from pathlib import Path
 import platform
 import random
@@ -90,6 +91,40 @@ def add_transition(model, state, action, value, next_state, truncated):
         model.train(gradient_steps=model.gradient_steps, batch_size=model.batch_size)
 
 
+def make_warmup_schedule(configurations, settings, generator, steps):
+    """Cover the physical grid in shuffled passes before sampling the actor."""
+    if settings.zero_exploration_for_negative_actions:
+        raise ValueError("Predefined warmup uses the linear exploration mapping")
+    actions = []
+    for config in configurations:
+        if set(config) != {"exploration_percentage", "re_route_every_ticks"}:
+            raise ValueError("Each warmup configuration must specify exploration and rerouting")
+        exploration, reroute = config["exploration_percentage"], config["re_route_every_ticks"]
+        if (not isinstance(exploration, (int, float)) or not math.isfinite(exploration)
+                or not 0 <= exploration <= settings.exploration_max
+                or type(reroute) is not int or not settings.reroute_min <= reroute <= settings.reroute_max):
+            raise ValueError("Warmup configuration is outside the action bounds")
+        u = 2 * exploration / settings.exploration_max - 1
+        if settings.reroute_midpoint is None:
+            v = 2 * math.log(reroute / settings.reroute_min) / math.log(settings.reroute_max / settings.reroute_min) - 1
+        else:
+            midpoint = settings.reroute_midpoint
+            ratio = midpoint / settings.reroute_min if reroute < midpoint else settings.reroute_max / midpoint
+            v = math.log(reroute / midpoint) / math.log(ratio)
+        action = np.asarray([u, v], dtype=np.float32)
+        physical = action_configuration(action, INITIAL, settings)
+        if (not math.isclose(physical["exploration_percentage"], exploration, abs_tol=1e-8)
+                or physical["re_route_every_ticks"] != reroute):
+            raise ValueError("Warmup action failed its physical mapping check")
+        actions.append(action.tolist())
+    if not actions or len({tuple(action) for action in actions}) != len(actions):
+        raise ValueError("Warmup configurations must be nonempty and distinct")
+    schedule = []
+    while len(schedule) < steps:
+        schedule.extend(actions[index] for index in generator.permutation(len(actions)))
+    return schedule[:steps]
+
+
 def train(args):
     config = json.loads(args.config.read_text()) if getattr(args, "config", None) else None
     if config:
@@ -135,9 +170,11 @@ def train(args):
     effective_exploration = run_config.get("training", {}).get("critic_uses_effective_exploration", False)
     if effective_exploration and not settings.zero_exploration_for_negative_actions:
         raise ValueError("Effective-exploration critics require the zero-exploration action mapping")
+    scenario = run_config.get("scenario", {})
+    scenario_mode = scenario.get("mode", True) if scenario.get("enabled", False) else False
     env = CrowdNavEnv(args.output / "episodes", settings, args.episode_ticks, args.simulator_seed,
                       args.crowdnav_image, args.api_image, initial=run_config.get("initial_configuration"),
-                      scenario=run_config.get("scenario", {}).get("enabled", False))
+                      scenario=scenario_mode)
     model = None
     start_time = time.monotonic()
     try:
@@ -152,6 +189,16 @@ def train(args):
                                options=config["learner"] if config else None,
                                effective_exploration=effective_exploration)
             learner_seed = args.learner_seed
+        warmup = None
+        configurations = run_config.get("training", {}).get("warmup_configurations")
+        if configurations is not None:
+            if args.resume:
+                warmup = json.loads((args.resume.parent / "warmup_schedule.json").read_text())
+                if len(warmup) != model.learning_starts:
+                    raise ValueError("Saved warmup schedule disagrees with learning_starts")
+            else:
+                warmup = make_warmup_schedule(configurations, settings, model.action_space.np_random, model.learning_starts)
+            write_json(args.output / "warmup_schedule.json", warmup)
         initial_actor = [parameter.detach().clone() for parameter in model.actor.parameters()]
         initial_critic = [parameter.detach().clone() for parameter in model.critic.parameters()]
         initial_target = [parameter.detach().clone() for parameter in model.critic_target.parameters()]
@@ -163,9 +210,12 @@ def train(args):
                 ended = False
                 while not ended:
                     if model.num_timesteps < model.learning_starts:
-                        action = model.action_space.sample()
+                        action = (np.asarray(warmup[model.num_timesteps], dtype=np.float32)
+                                  if warmup is not None else model.action_space.sample())
+                        action_source = "predefined_warmup" if warmup is not None else "random_warmup"
                     else:
                         action, _ = model.predict(state, deterministic=False)
+                        action_source = "stochastic_actor"
                     next_state, value, terminated, truncated, info = env.step(action)
                     if terminated:
                         raise RuntimeError("Continuing CrowdNav must not have an absorbing terminal")
@@ -175,6 +225,7 @@ def train(args):
                     record = dict(transition=model.num_timesteps, episode=env.episode,
                                   simulator_seed=env.current_seed, reward=value, state=list(map(float, state)),
                                   action=list(map(float, action)), gradient_updates=model._n_updates,
+                                  action_source=action_source,
                                   alpha=float(model.log_ent_coef.detach().exp().item()),
                                   time_limit=ended, reason="horizon" if truncated else "budget" if budget_end else None,
                                   **model.logger.name_to_value)

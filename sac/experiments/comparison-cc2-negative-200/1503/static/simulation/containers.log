@@ -1,0 +1,279 @@
+kafka-1  | /usr/lib/python2.7/dist-packages/supervisor/options.py:296: UserWarning: Supervisord is running as root and it is searching for its configuration file in default locations (including its current working directory); you probably want to specify a "-c" argument specifying an absolute path to a configuration file for improved security.
+kafka-1  |   'Supervisord is running as root and it is searching '
+kafka-1  | 2026-11-30 19:42:40,397 CRIT Supervisor running as root (no user in config file)
+kafka-1  | 2026-11-30 19:42:40,398 WARN Included extra file "/etc/supervisor/conf.d/kafka.conf" during parsing
+kafka-1  | 2026-11-30 19:42:40,398 WARN Included extra file "/etc/supervisor/conf.d/zookeeper.conf" during parsing
+kafka-1  | 2026-11-30 19:42:40,402 INFO RPC interface 'supervisor' initialized
+kafka-1  | 2026-11-30 19:42:40,403 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+kafka-1  | 2026-11-30 19:42:40,403 INFO supervisord started with pid 1
+kafka-1  | 2026-11-30 19:42:41,412 INFO spawned: 'zookeeper' with pid 9
+kafka-1  | 2026-11-30 19:42:41,414 INFO spawned: 'kafka' with pid 10
+kafka-1  | 2026-11-30 19:42:42,516 INFO success: zookeeper entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+kafka-1  | 2026-11-30 19:42:42,516 INFO success: kafka entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+http-server-1  | INFO:     Started server process [1]
+http-server-1  | INFO:     Waiting for application startup.
+http-server-1  | INFO:     Application startup complete.
+http-server-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+http-server-1  | INFO:     172.19.0.1:61836 - "GET / HTTP/1.1" 200 OK
+http-server-1  | Topic crowd-nav-trips is not available during auto-create initialization
+http-server-1  | Topic crowd-nav-monitored-stats is not available during auto-create initialization
+http-server-1  | Topic crowd-nav-monitored-stats is not available during auto-create initialization
+http-server-1  | Topic crowd-nav-trips is not available during auto-create initialization
+http-server-1  | # KafkaConsumerMonitor Connected!
+crowdnav-1     | [36m#####################################[39m
+crowdnav-1     | [36m#      Starting CrowdNav v0.2       #[39m
+crowdnav-1     | [36m#####################################[39m
+crowdnav-1     | [33m# Configuration:[39m
+crowdnav-1     | [33m# Kafka-Host   -> kafka:9092[39m
+crowdnav-1     | [33m# Kafka-Topic1 -> crowd-nav-trips[39m
+crowdnav-1     | [33m# Kafka-Topic2 -> crowd-nav-performance[39m
+crowdnav-1     | [32m# StreamForword OK![39m
+crowdnav-1     | [32m# KafkaConnector OK![39m
+crowdnav-1     | [32m# KafkaProducerMonitor Connected![39m
+crowdnav-1     | [32m# SUMO-Dependency check OK![39m
+crowdnav-1     | [36m[32m# Map loading OK! [39m[39m
+crowdnav-1     | [36m[36m# Nodes: 426 / Edges: 1131[39m[39m
+crowdnav-1     |  Retrying in 1 seconds
+crowdnav-1     | [32m
+crowdnav-1     | # SUMO-Application started OK![39m
+crowdnav-1     | [35m# Start adding initial cars to the simulation[39m
+crowdnav-1     | 0 -> Step:100 # Driving cars: 747/750 # avgTripDuration: 0(0) # avgTripOverhead: 0 # totalComplaints: 0
+crowdnav-1     | 0 -> Step:200 # Driving cars: 747/750 # avgTripDuration: 0(0) # avgTripOverhead: 0 # totalComplaints: 0
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-486' (No connection between edge 'gneE6' and edge 'gneE7'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | 0 -> Step:300 # Driving cars: 740/750 # avgTripDuration: 237.10344827586206(28) # avgTripOverhead: 1.908733129071928 # totalComplaints: 5
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-198' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-613' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-613' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | 0 -> Step:400 # Driving cars: 742/750 # avgTripDuration: 269.05479452054794(72) # avgTripOverhead: 2.097127040236097 # totalComplaints: 11
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge '-gneE37' and edge 'gneE37'.).
+crowdnav-1     | 0 -> Step:500 # Driving cars: 736/750 # avgTripDuration: 282.92173913043473(114) # avgTripOverhead: 2.0911920641295323 # totalComplaints: 14
+crowdnav-1     | 0 -> Step:600 # Driving cars: 738/750 # avgTripDuration: 290.04794520547944(145) # avgTripOverhead: 2.0952383115747177 # totalComplaints: 21
+crowdnav-1     | 0 -> Step:700 # Driving cars: 735/750 # avgTripDuration: 313.5635359116021(180) # avgTripOverhead: 2.159352642054431 # totalComplaints: 26
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-89' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | 0 -> Step:800 # Driving cars: 739/750 # avgTripDuration: 331.1447963800904(220) # avgTripOverhead: 2.4298665237919685 # totalComplaints: 36
+crowdnav-1     | 0 -> Step:900 # Driving cars: 744/750 # avgTripDuration: 347.779527559055(253) # avgTripOverhead: 2.442718498213125 # totalComplaints: 45
+crowdnav-1     | 0 -> Step:1000 # Driving cars: 741/750 # avgTripDuration: 357.2083333333333(287) # avgTripOverhead: 2.527005369380983 # totalComplaints: 54
+crowdnav-1     | 0 -> Step:1100 # Driving cars: 742/750 # avgTripDuration: 377.7261904761904(335) # avgTripOverhead: 2.6107732647116726 # totalComplaints: 63
+crowdnav-1     | 0 -> Step:1200 # Driving cars: 743/750 # avgTripDuration: 378.6590330788805(392) # avgTripOverhead: 2.600025708146953 # totalComplaints: 74
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | 0 -> Step:1300 # Driving cars: 744/750 # avgTripDuration: 382.2577565632459(418) # avgTripOverhead: 2.5911831002608907 # totalComplaints: 79
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-482' (No connection between edge 'gneE46' and edge '-gneE46'.).
+crowdnav-1     | 0 -> Step:1400 # Driving cars: 740/750 # avgTripDuration: 380.0452586206897(463) # avgTripOverhead: 2.542067121153509 # totalComplaints: 85
+crowdnav-1     | 0 -> Step:1500 # Driving cars: 747/750 # avgTripDuration: 386.27755905511816(507) # avgTripOverhead: 2.5719713837788922 # totalComplaints: 100
+crowdnav-1     | 0 -> Step:1600 # Driving cars: 747/750 # avgTripDuration: 392.62018348623866(544) # avgTripOverhead: 2.5689161049609486 # totalComplaints: 104
+crowdnav-1     | 0 -> Step:1700 # Driving cars: 747/750 # avgTripDuration: 395.6281407035177(596) # avgTripOverhead: 2.5326258244277904 # totalComplaints: 110
+crowdnav-1     | 0 -> Step:1800 # Driving cars: 746/750 # avgTripDuration: 393.4327666151471(646) # avgTripOverhead: 2.5153464495949107 # totalComplaints: 116
+crowdnav-1     | 0 -> Step:1900 # Driving cars: 745/750 # avgTripDuration: 393.79069767441894(687) # avgTripOverhead: 2.4883039785284162 # totalComplaints: 120
+crowdnav-1     | Local test scenario {"tick": 2000, "event": "population_set", "target_cars": 900}
+crowdnav-1     | 0 -> Step:2000 # Driving cars: 856/900 # avgTripDuration: 392.85342465753456(729) # avgTripOverhead: 2.461088790526179 # totalComplaints: 126
+crowdnav-1     | -> capped overhead to 30 - 6.871130309575234 - 2011 - 266.06711498895066
+crowdnav-1     | -> capped overhead to 30 - 56.732499999999995 - 2070 - 33.17002039074925
+crowdnav-1     | 0 -> Step:2100 # Driving cars: 892/900 # avgTripDuration: 394.8984375000003(767) # avgTripOverhead: 2.5059335752996974 # totalComplaints: 131
+crowdnav-1     | -> capped overhead to 30 - 42.66122994960403 - 2114 - 45.048353835284104
+crowdnav-1     | -> capped overhead to 30 - 47.19086098439375 - 2170 - 41.80316340021139
+crowdnav-1     | -> capped overhead to 30 - 62.1596 - 2170 - 31.736485960773116
+crowdnav-1     | 0 -> Step:2200 # Driving cars: 888/900 # avgTripDuration: 412.1094890510952(821) # avgTripOverhead: 2.706712546277706 # totalComplaints: 141
+crowdnav-1     | 0 -> Step:2300 # Driving cars: 888/900 # avgTripDuration: 425.70113636363664(879) # avgTripOverhead: 2.793236840631028 # totalComplaints: 146
+crowdnav-1     | 0 -> Step:2400 # Driving cars: 892/900 # avgTripDuration: 448.31085353003186(948) # avgTripOverhead: 2.9120101913089114 # totalComplaints: 157
+crowdnav-1     | 0 -> Step:2500 # Driving cars: 890/900 # avgTripDuration: 445.4799599198399(997) # avgTripOverhead: 2.8758207511562186 # totalComplaints: 165
+crowdnav-1     | 0 -> Step:2600 # Driving cars: 891/900 # avgTripDuration: 440.8766730401532(1045) # avgTripOverhead: 2.838639564425668 # totalComplaints: 172
+crowdnav-1     | 0 -> Step:2700 # Driving cars: 894/900 # avgTripDuration: 439.8359161349136(1096) # avgTripOverhead: 2.821423753255904 # totalComplaints: 180
+crowdnav-1     | 0 -> Step:2800 # Driving cars: 896/900 # avgTripDuration: 442.4048865619548(1145) # avgTripOverhead: 2.8121321002219264 # totalComplaints: 192
+crowdnav-1     | 0 -> Step:2900 # Driving cars: 894/900 # avgTripDuration: 440.8978902953588(1184) # avgTripOverhead: 2.7914898012221805 # totalComplaints: 196
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-146' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-33' (No connection between edge '-gneE46' and edge 'gneE46'.).
+crowdnav-1     | Local test scenario {"tick": 3000, "event": "edges_max_speed", "edges": ["2788#0", "-2788#0", "gneE35", "-gneE35"], "speed": 1.0, "lane_speeds": {"2788#0_0": 1.0, "2788#0_1": 1.0, "-2788#0_0": 1.0, "-2788#0_1": 1.0, "gneE35_0": 1.0, "gneE35_1": 1.0, "-gneE35_0": 1.0, "-gneE35_1": 1.0}}
+crowdnav-1     | 0 -> Step:3000 # Driving cars: 895/900 # avgTripDuration: 438.94749596122796(1237) # avgTripOverhead: 2.7761519056536295 # totalComplaints: 207
+crowdnav-1     | 0 -> Step:3100 # Driving cars: 892/900 # avgTripDuration: 440.4747866563229(1288) # avgTripOverhead: 2.7706348607616182 # totalComplaints: 220
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | 0 -> Step:3200 # Driving cars: 894/900 # avgTripDuration: 438.246596066566(1321) # avgTripOverhead: 2.7600260226461133 # totalComplaints: 225
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | 0 -> Step:3300 # Driving cars: 896/900 # avgTripDuration: 438.16897305171176(1372) # avgTripOverhead: 2.7492009062977965 # totalComplaints: 233
+crowdnav-1     | 0 -> Step:3400 # Driving cars: 890/900 # avgTripDuration: 437.26297085998596(1406) # avgTripOverhead: 2.740367599978809 # totalComplaints: 239
+crowdnav-1     | 0 -> Step:3500 # Driving cars: 892/900 # avgTripDuration: 436.94333102971683(1446) # avgTripOverhead: 2.730732479730444 # totalComplaints: 248
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-692' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | 0 -> Step:3600 # Driving cars: 894/900 # avgTripDuration: 438.2775919732443(1494) # avgTripOverhead: 2.7161830507280733 # totalComplaints: 255
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-692' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-415' (No connection between edge '-gneE40' and edge 'gneE40'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-692' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-692' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | 0 -> Step:3700 # Driving cars: 888/900 # avgTripDuration: 438.5328135152698(1538) # avgTripOverhead: 2.705241096149894 # totalComplaints: 265
+crowdnav-1     | 0 -> Step:3800 # Driving cars: 883/900 # avgTripDuration: 438.77637397346825(1582) # avgTripOverhead: 2.688475825154725 # totalComplaints: 272
+crowdnav-1     | 0 -> Step:3900 # Driving cars: 887/900 # avgTripDuration: 438.96956786366417(1642) # avgTripOverhead: 2.680707768987755 # totalComplaints: 288
+crowdnav-1     | 0 -> Step:4000 # Driving cars: 890/900 # avgTripDuration: 437.7025428740392(1690) # avgTripOverhead: 2.6697281166382143 # totalComplaints: 292
+crowdnav-1     | 0 -> Step:4100 # Driving cars: 893/900 # avgTripDuration: 435.90856481481495(1727) # avgTripOverhead: 2.6661774464269663 # totalComplaints: 297
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-820' (No connection between edge 'gneE97' and edge '-gneE97'.).
+crowdnav-1     | 0 -> Step:4200 # Driving cars: 883/900 # avgTripDuration: 434.64612775579434(1768) # avgTripOverhead: 2.6738951604310652 # totalComplaints: 306
+crowdnav-1     | 0 -> Step:4300 # Driving cars: 891/900 # avgTripDuration: 434.8120508568271(1808) # avgTripOverhead: 2.669709577906084 # totalComplaints: 312
+crowdnav-1     | 0 -> Step:4400 # Driving cars: 890/900 # avgTripDuration: 433.9470556455971(1850) # avgTripOverhead: 2.6634648385974065 # totalComplaints: 317
+crowdnav-1     | 0 -> Step:4500 # Driving cars: 886/900 # avgTripDuration: 436.2897097625331(1894) # avgTripOverhead: 2.673574097663295 # totalComplaints: 333
+crowdnav-1     | 0 -> Step:4600 # Driving cars: 895/900 # avgTripDuration: 438.3485005170632(1933) # avgTripOverhead: 2.6826872681129967 # totalComplaints: 339
+crowdnav-1     | 0 -> Step:4700 # Driving cars: 891/900 # avgTripDuration: 438.2605169792196(1972) # avgTripOverhead: 2.696245720404822 # totalComplaints: 350
+crowdnav-1     | 0 -> Step:4800 # Driving cars: 896/900 # avgTripDuration: 440.35555555555567(2024) # avgTripOverhead: 2.7058447439363063 # totalComplaints: 362
+crowdnav-1     | 0 -> Step:4900 # Driving cars: 892/900 # avgTripDuration: 441.7632338787296(2077) # avgTripOverhead: 2.711530505574372 # totalComplaints: 372
+crowdnav-1     | 0 -> Step:5000 # Driving cars: 890/900 # avgTripDuration: 442.16398865784504(2115) # avgTripOverhead: 2.719557157940911 # totalComplaints: 378
+crowdnav-1     | 0 -> Step:5100 # Driving cars: 890/900 # avgTripDuration: 441.64269141531327(2154) # avgTripOverhead: 2.7201091538829822 # totalComplaints: 389
+crowdnav-1     | 0 -> Step:5200 # Driving cars: 895/900 # avgTripDuration: 442.83325781603986(2206) # avgTripOverhead: 2.7186015309614544 # totalComplaints: 400
+crowdnav-1     | 0 -> Step:5300 # Driving cars: 889/900 # avgTripDuration: 442.78391515687144(2262) # avgTripOverhead: 2.7366482769036007 # totalComplaints: 414
+crowdnav-1     | 0 -> Step:5400 # Driving cars: 888/900 # avgTripDuration: 443.0818890814557(2307) # avgTripOverhead: 2.7470504330275634 # totalComplaints: 426
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-380' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-61' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-474' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-61' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-474' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-61' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-406' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | 0 -> Step:5500 # Driving cars: 884/900 # avgTripDuration: 443.60538691748593(2338) # avgTripOverhead: 2.7454165179253875 # totalComplaints: 431
+crowdnav-1     | 0 -> Step:5600 # Driving cars: 878/900 # avgTripDuration: 445.9223993288589(2383) # avgTripOverhead: 2.746783176405032 # totalComplaints: 441
+crowdnav-1     | 0 -> Step:5700 # Driving cars: 881/900 # avgTripDuration: 445.64747307373636(2413) # avgTripOverhead: 2.743423730755887 # totalComplaints: 445
+crowdnav-1     | 0 -> Step:5800 # Driving cars: 885/900 # avgTripDuration: 445.89734151329225(2444) # avgTripOverhead: 2.7430625665663895 # totalComplaints: 453
+crowdnav-1     | 0 -> Step:5900 # Driving cars: 882/900 # avgTripDuration: 446.076152304609(2494) # avgTripOverhead: 2.7533472658075286 # totalComplaints: 462
+crowdnav-1     | 0 -> Step:6000 # Driving cars: 879/900 # avgTripDuration: 446.4752671151561(2526) # avgTripOverhead: 2.7584840857964514 # totalComplaints: 468
+crowdnav-1     | 0 -> Step:6100 # Driving cars: 886/900 # avgTripDuration: 449.6806690003888(2570) # avgTripOverhead: 2.768309111106541 # totalComplaints: 474
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | 0 -> Step:6200 # Driving cars: 886/900 # avgTripDuration: 451.50173010380604(2600) # avgTripOverhead: 2.778259703333629 # totalComplaints: 481
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-747' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-53' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-737' (No connection between edge 'gneE100' and edge 'gneE101'.).
+crowdnav-1     | 0 -> Step:6300 # Driving cars: 885/900 # avgTripDuration: 451.98596358118346(2635) # avgTripOverhead: 2.780587248629837 # totalComplaints: 491
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-498' (No connection between edge 'gneE99' and edge 'gneE98'.).
+crowdnav-1     | 0 -> Step:6400 # Driving cars: 878/900 # avgTripDuration: 453.10837988826796(2684) # avgTripOverhead: 2.785896852012761 # totalComplaints: 503
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-821' (No connection between edge '-gneE38' and edge 'gneE38'.).
+crowdnav-1     | 0 -> Step:6500 # Driving cars: 885/900 # avgTripDuration: 454.07881231671536(2727) # avgTripOverhead: 2.7862335247781354 # totalComplaints: 508
+crowdnav-1     | 0 -> Step:6600 # Driving cars: 881/900 # avgTripDuration: 453.56498194945834(2769) # avgTripOverhead: 2.7889038932056534 # totalComplaints: 516
+crowdnav-1     | 0 -> Step:6700 # Driving cars: 882/900 # avgTripDuration: 452.3011059579021(2802) # avgTripOverhead: 2.7820184272954203 # totalComplaints: 521
+crowdnav-1     | 0 -> Step:6800 # Driving cars: 880/900 # avgTripDuration: 453.3927566807312(2843) # avgTripOverhead: 2.788080796724116 # totalComplaints: 529
+crowdnav-1     | 0 -> Step:6900 # Driving cars: 882/900 # avgTripDuration: 454.1592091571278(2882) # avgTripOverhead: 2.7875934223625007 # totalComplaints: 535
+crowdnav-1     | Local test scenario {"tick": 7000, "event": "edges_max_speed", "edges": ["2788#0", "-2788#0", "gneE35", "-gneE35"], "speed": 25.0, "lane_speeds": {"2788#0_0": 25.0, "2788#0_1": 25.0, "-2788#0_0": 25.0, "-2788#0_1": 25.0, "gneE35_0": 25.0, "gneE35_1": 25.0, "-gneE35_0": 25.0, "-gneE35_1": 25.0}}
+crowdnav-1     | 0 -> Step:7000 # Driving cars: 883/900 # avgTripDuration: 454.7531710661637(2916) # avgTripOverhead: 2.7966185778882267 # totalComplaints: 545
+crowdnav-1     | 0 -> Step:7100 # Driving cars: 879/900 # avgTripDuration: 455.7819777252783(2962) # avgTripOverhead: 2.7964343384741364 # totalComplaints: 554
+crowdnav-1     | 0 -> Step:7200 # Driving cars: 877/900 # avgTripDuration: 458.80073308897016(3000) # avgTripOverhead: 2.8055523276763767 # totalComplaints: 565
+crowdnav-1     | 0 -> Step:7300 # Driving cars: 881/900 # avgTripDuration: 460.5461133069827(3035) # avgTripOverhead: 2.8102655048233376 # totalComplaints: 572
+crowdnav-1     | 0 -> Step:7400 # Driving cars: 877/900 # avgTripDuration: 461.8122966818476(3073) # avgTripOverhead: 2.818021267705619 # totalComplaints: 582
+crowdnav-1     | 0 -> Step:7500 # Driving cars: 872/900 # avgTripDuration: 462.73620025673927(3115) # avgTripOverhead: 2.8156363261554254 # totalComplaints: 591
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-596' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-607' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-829' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-875' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-791' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-39' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-486' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | 0 -> Step:7600 # Driving cars: 878/900 # avgTripDuration: 462.8993331216258(3148) # avgTripOverhead: 2.8149651931571427 # totalComplaints: 597
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-596' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-829' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-791' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-39' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-486' (No connection between edge '-gneE43' and edge 'gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-486' (No connection between edge 'gneE44' and edge '-gneE44'.).
+crowdnav-1     | 0 -> Step:7700 # Driving cars: 880/900 # avgTripDuration: 464.06672932330815(3191) # avgTripOverhead: 2.8194409829399225 # totalComplaints: 609
+crowdnav-1     | 0 -> Step:7800 # Driving cars: 877/900 # avgTripDuration: 465.0664819944597(3248) # avgTripOverhead: 2.8184451408449656 # totalComplaints: 621
+crowdnav-1     | 0 -> Step:7900 # Driving cars: 871/900 # avgTripDuration: 464.84872417982973(3291) # avgTripOverhead: 2.8226387517056155 # totalComplaints: 629
+crowdnav-1     | 0 -> Step:8000 # Driving cars: 870/900 # avgTripDuration: 464.31860535016517(3326) # avgTripOverhead: 2.8223440273445357 # totalComplaints: 636
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-465' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-389' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-152' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-465' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-389' (No connection between edge 'gneE45' and edge '-gneE45'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-152' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-152' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-152' (No connection between edge 'gneE43' and edge '-gneE43'.).
+crowdnav-1     | 0 -> Step:8100 # Driving cars: 878/900 # avgTripDuration: 464.567430782971(3358) # avgTripOverhead: 2.81936145293231 # totalComplaints: 640
+crowdnav-1     | 0 -> Step:8200 # Driving cars: 869/900 # avgTripDuration: 464.95427728613555(3389) # avgTripOverhead: 2.827069236489578 # totalComplaints: 647
+crowdnav-1     | 0 -> Step:8300 # Driving cars: 870/900 # avgTripDuration: 465.78091358743075(3436) # avgTripOverhead: 2.828669698223258 # totalComplaints: 660
+crowdnav-1     | 0 -> Step:8400 # Driving cars: 871/900 # avgTripDuration: 467.2856321839079(3479) # avgTripOverhead: 2.831945131775085 # totalComplaints: 670
+crowdnav-1     | 0 -> Step:8500 # Driving cars: 869/900 # avgTripDuration: 468.5818439716311(3524) # avgTripOverhead: 2.835797264839347 # totalComplaints: 682
+crowdnav-1     | 0 -> Step:8600 # Driving cars: 871/900 # avgTripDuration: 468.7390577083913(3586) # avgTripOverhead: 2.8443702574360983 # totalComplaints: 693
+crowdnav-1     | 0 -> Step:8700 # Driving cars: 871/900 # avgTripDuration: 468.15276630883557(3632) # avgTripOverhead: 2.8383332679103845 # totalComplaints: 702
+crowdnav-1     | 0 -> Step:8800 # Driving cars: 873/900 # avgTripDuration: 466.9016884531589(3671) # avgTripOverhead: 2.8335818660913037 # totalComplaints: 707
+crowdnav-1     | 0 -> Step:8900 # Driving cars: 875/900 # avgTripDuration: 466.0783943965516(3711) # avgTripOverhead: 2.8360164828342636 # totalComplaints: 716
+crowdnav-1     | 0 -> Step:9000 # Driving cars: 883/900 # avgTripDuration: 465.65689149560103(3750) # avgTripOverhead: 2.833756154576257 # totalComplaints: 720
+crowdnav-1     | 0 -> Step:9100 # Driving cars: 883/900 # avgTripDuration: 464.7616785431511(3788) # avgTripOverhead: 2.8309060063504767 # totalComplaints: 727
+crowdnav-1     | 0 -> Step:9200 # Driving cars: 885/900 # avgTripDuration: 464.05718015665786(3829) # avgTripOverhead: 2.8298532959266534 # totalComplaints: 733
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-484' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-736' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-484' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-736' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | 0 -> Step:9300 # Driving cars: 883/900 # avgTripDuration: 464.2793281653746(3869) # avgTripOverhead: 2.832127604959362 # totalComplaints: 743
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-484' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-736' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-474' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-298' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-474' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-298' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | 0 -> Step:9400 # Driving cars: 887/900 # avgTripDuration: 465.0879345603271(3911) # avgTripOverhead: 2.842056576235275 # totalComplaints: 755
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-384' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'car-439' (No connection between edge 'gneE34' and edge '-gneE34'.).
+crowdnav-1     | -> capped overhead to 30 - 39.46417876138659 - 1572 - 36.212356469690214
+crowdnav-1     | 0 -> Step:9500 # Driving cars: 893/900 # avgTripDuration: 465.7883691529708(3954) # avgTripOverhead: 2.8611566721213246 # totalComplaints: 765
+crowdnav-1     | 0 -> Step:9600 # Driving cars: 886/900 # avgTripDuration: 467.1407888167747(4005) # avgTripOverhead: 2.865328103635393 # totalComplaints: 782
+crowdnav-1     | 0 -> Step:9700 # Driving cars: 887/900 # avgTripDuration: 468.4255162241887(4067) # avgTripOverhead: 2.8654982444685873 # totalComplaints: 795
+crowdnav-1     | 0 -> Step:9800 # Driving cars: 888/900 # avgTripDuration: 468.54624908958476(4118) # avgTripOverhead: 2.8658943008671924 # totalComplaints: 808
+crowdnav-1     | 0 -> Step:9900 # Driving cars: 884/900 # avgTripDuration: 467.2646706586825(4174) # avgTripOverhead: 2.8561293682377262 # totalComplaints: 818
+crowdnav-1     | 0 -> Step:10000 # Driving cars: 882/900 # avgTripDuration: 466.77272727272714(4223) # avgTripOverhead: 2.848560119522448 # totalComplaints: 825

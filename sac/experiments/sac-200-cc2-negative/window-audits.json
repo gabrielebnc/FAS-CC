@@ -1,0 +1,3302 @@
+[
+  {
+    "episode": "episode-0001-seed-1301",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.68594044175552e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3201,
+        "window_start": 5603,
+        "window_end": 6203,
+        "routing_changed": false,
+        "completed_trips": 202,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6203,
+        "confirmed_step": 6212,
+        "window_start": 8615,
+        "window_end": 9215,
+        "routing_changed": true,
+        "completed_trips": 275,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0002-seed-1302",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.7533531010703882e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3212,
+        "window_start": 5614,
+        "window_end": 6217,
+        "routing_changed": true,
+        "completed_trips": 215,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6217,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 256,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0003-seed-1303",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.4853010194856324e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 224,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6221,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 270,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0004-seed-1304",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.5083047578154947e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3212,
+        "window_start": 5615,
+        "window_end": 6218,
+        "routing_changed": true,
+        "completed_trips": 175,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6218,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 223,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0005-seed-1305",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.796163466380676e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3211,
+        "window_start": 5613,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 185,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 270,
+        "departed_before_confirmation": 1,
+        "fraction": 0.003703703703703704
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002197802197802198,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0006-seed-1306",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.6431300764452317e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3212,
+        "window_start": 5614,
+        "window_end": 6216,
+        "routing_changed": true,
+        "completed_trips": 231,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004329004329004329
+      },
+      {
+        "decision_step": 6216,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 271,
+        "departed_before_confirmation": 4,
+        "fraction": 0.014760147601476014
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0099601593625498,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0007-seed-1307",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.6415315207705135e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 238,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0008-seed-1308",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 6.794564910705958e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 198,
+        "departed_before_confirmation": 2,
+        "fraction": 0.010101010101010102
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6224,
+        "window_start": 8625,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 191,
+        "departed_before_confirmation": 3,
+        "fraction": 0.015706806282722512
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.012853470437017995,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0009-seed-1309",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.085620730620576e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3203,
+        "window_start": 5603,
+        "window_end": 6204,
+        "routing_changed": false,
+        "completed_trips": 216,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6204,
+        "confirmed_step": 6213,
+        "window_start": 8613,
+        "window_end": 9213,
+        "routing_changed": true,
+        "completed_trips": 244,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004098360655737705
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004098360655737705,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0010-seed-1310",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.419486915845482e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3212,
+        "window_start": 5615,
+        "window_end": 6218,
+        "routing_changed": true,
+        "completed_trips": 224,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6218,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 276,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0036231884057971015
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0011-seed-1311",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.7763568394002505e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0044444444444444444
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6221,
+        "window_start": 8621,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 238,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0021598272138228943,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0012-seed-1312",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.81756864903582e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 166,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 226,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0013-seed-1313",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.4638958368304884e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 238,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 284,
+        "departed_before_confirmation": 4,
+        "fraction": 0.014084507042253521
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.007662835249042145,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0014-seed-1314",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.4638958368304884e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 239,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6223,
+        "window_start": 8625,
+        "window_end": 9227,
+        "routing_changed": true,
+        "completed_trips": 253,
+        "departed_before_confirmation": 1,
+        "fraction": 0.003952569169960474
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0020325203252032522,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0015-seed-1315",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.220446049250313e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3212,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 187,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0053475935828877
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 262,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0022271714922048997,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0016-seed-1316",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.5757174171303632e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3211,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 192,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6222,
+        "window_start": 8623,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 231,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0017-seed-1317",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.4868995751603507e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 183,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 260,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0018-seed-1318",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.6415315207705135e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 202,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0049504950495049506
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 299,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0033444816053511705
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.003992015968063872,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0019-seed-1319",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.6431300764452317e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 183,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 227,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0020-seed-1320",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.9753977059954195e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3213,
+        "window_start": 5617,
+        "window_end": 6219,
+        "routing_changed": true,
+        "completed_trips": 229,
+        "departed_before_confirmation": 3,
+        "fraction": 0.013100436681222707
+      },
+      {
+        "decision_step": 6219,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 277,
+        "departed_before_confirmation": 2,
+        "fraction": 0.007220216606498195
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.009881422924901186,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0021-seed-1321",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.554312234475219e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 214,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6224,
+        "window_start": 8624,
+        "window_end": 9227,
+        "routing_changed": true,
+        "completed_trips": 275,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0022-seed-1322",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.8207657603852567e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3212,
+        "window_start": 5613,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 175,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 221,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004524886877828055
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0025252525252525255,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0023-seed-1323",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.7319479184152442e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 214,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 282,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0024-seed-1324",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.197442310920451e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 217,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 237,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0025-seed-1325",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.7533531010703882e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 219,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6224,
+        "window_start": 8627,
+        "window_end": 9229,
+        "routing_changed": true,
+        "completed_trips": 264,
+        "departed_before_confirmation": 7,
+        "fraction": 0.026515151515151516
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.014492753623188406,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0026-seed-1326",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.240252676230739e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 198,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6221,
+        "window_start": 8623,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0027-seed-1327",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 6.350475700855895e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 204,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 211,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0028-seed-1328",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.3520742565306136e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3212,
+        "window_start": 5613,
+        "window_end": 6216,
+        "routing_changed": true,
+        "completed_trips": 241,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6216,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 306,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0029-seed-1329",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.284661597215745e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 231,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 242,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0030-seed-1330",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.199040866595169e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 243,
+        "departed_before_confirmation": 2,
+        "fraction": 0.00823045267489712
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6222,
+        "window_start": 8623,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 216,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004629629629629629
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.006535947712418301,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0031-seed-1331",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.9984014443252818e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 240,
+        "departed_before_confirmation": 2,
+        "fraction": 0.008333333333333333
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 229,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004366812227074236
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.006396588486140725,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0032-seed-1332",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.708944180085382e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 233,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004291845493562232
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6221,
+        "window_start": 8622,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 218,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0045871559633027525
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004434589800443459,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0033-seed-1333",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.2878587085651816e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3211,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0044444444444444444
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 204,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004901960784313725
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004662004662004662,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0034-seed-1334",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.6415315207705135e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 212,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6222,
+        "window_start": 8622,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 254,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0035-seed-1335",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.0658141036401503e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 259,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 280,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0035714285714285713
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0018552875695732839,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0036-seed-1336",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.884981308350689e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 186,
+        "departed_before_confirmation": 2,
+        "fraction": 0.010752688172043012
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 268,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004405286343612335,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0037-seed-1337",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.064215547965432e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 199,
+        "departed_before_confirmation": 1,
+        "fraction": 0.005025125628140704
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6221,
+        "window_start": 8624,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 237,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0022935779816513763,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0038-seed-1338",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.597122599785507e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 197,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6221,
+        "window_start": 8623,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 289,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0039-seed-1339",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.1546319456101628e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5613,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 207,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 222,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0040-seed-1340",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.4424906541753444e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 260,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 242,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0041-seed-1341",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.329070518200751e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 236,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 266,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0037593984962406013
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.00199203187250996,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0042-seed-1342",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 7.549516567451064e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 272,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0043-seed-1343",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.5067062021407764e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5613,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 235,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 232,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0044-seed-1344",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.6431300764452317e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 184,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6223,
+        "window_start": 8624,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 275,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0045-seed-1345",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.39648317751562e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 263,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 243,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0046-seed-1346",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.551115123125783e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 184,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 239,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0041841004184100415
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002364066193853428,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0047-seed-1347",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.241851231905457e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 222,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0045045045045045045
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 275,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002012072434607646,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0048-seed-1348",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 6.794564910705958e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 194,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 271,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0036900369003690036
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002150537634408602,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0049-seed-1349",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 7.061018436615996e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 172,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 257,
+        "departed_before_confirmation": 3,
+        "fraction": 0.011673151750972763
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.006993006993006993,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0050-seed-1350",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 7.993605777301127e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 188,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6221,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 241,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0051-seed-1351",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.241851231905457e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 246,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 293,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0052-seed-1352",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.1300296516055823e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 186,
+        "departed_before_confirmation": 1,
+        "fraction": 0.005376344086021506
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 248,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004032258064516129
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004608294930875576,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0053-seed-1353",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.952393967665557e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 210,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 279,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0035842293906810036
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002044989775051125,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0054-seed-1354",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.884981308350689e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3211,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 198,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 247,
+        "departed_before_confirmation": 2,
+        "fraction": 0.008097165991902834
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0044943820224719105,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0055-seed-1355",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.263256414560601e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 239,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 256,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0056-seed-1356",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.9095836023552692e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 226,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6224,
+        "window_start": 8626,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 260,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0057-seed-1357",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 8.43769498715119e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 279,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 267,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0058-seed-1358",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.0658141036401503e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 207,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 246,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0059-seed-1359",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.5067062021407764e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 209,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 259,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0060-seed-1360",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.639932965095795e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3212,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 194,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 235,
+        "departed_before_confirmation": 1,
+        "fraction": 0.00425531914893617
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002331002331002331,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0061-seed-1361",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.952393967665557e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3212,
+        "window_start": 5614,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 243,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 211,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0062-seed-1362",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.9984014443252818e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 251,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6222,
+        "window_start": 8624,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 265,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0063-seed-1363",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.021405182655144e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 199,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 269,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0037174721189591076
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002136752136752137,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0064-seed-1364",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.4654943925052066e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 200,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 253,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0065-seed-1365",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.597122599785507e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 228,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6223,
+        "window_start": 8625,
+        "window_end": 9228,
+        "routing_changed": true,
+        "completed_trips": 282,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0066-seed-1366",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.353672812205332e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 185,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6222,
+        "window_start": 8624,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 241,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0067-seed-1367",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.1300296516055823e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3211,
+        "window_start": 5613,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 229,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004366812227074236
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 303,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0033003300330033004
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0037593984962406013,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0068-seed-1368",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.8405723873656825e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3205,
+        "confirmed_step": 3211,
+        "window_start": 5613,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 246,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 254,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0069-seed-1369",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.263256414560601e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 245,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6222,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 262,
+        "departed_before_confirmation": 2,
+        "fraction": 0.007633587786259542
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0039447731755424065,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0070-seed-1370",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.1514348342607263e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 199,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 247,
+        "departed_before_confirmation": 3,
+        "fraction": 0.012145748987854251
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.006726457399103139,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0071-seed-1371",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 6.616929226765933e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3213,
+        "window_start": 5613,
+        "window_end": 6217,
+        "routing_changed": true,
+        "completed_trips": 189,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6217,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 255,
+        "departed_before_confirmation": 1,
+        "fraction": 0.00392156862745098
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0022522522522522522,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0072-seed-1372",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.0182080713057076e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 235,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8624,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 232,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0073-seed-1373",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.842170943040401e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 210,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 250,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0074-seed-1374",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.618527782440651e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 209,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6221,
+        "window_start": 8621,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 260,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0038461538461538464
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0021321961620469083,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0075-seed-1375",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.062616992290714e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 174,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6224,
+        "window_start": 8624,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 282,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0076-seed-1376",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 8.260059303211165e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 217,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6222,
+        "window_start": 8623,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 267,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0077-seed-1377",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.4638958368304884e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5613,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 189,
+        "departed_before_confirmation": 2,
+        "fraction": 0.010582010582010581
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 222,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.004866180048661801,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0078-seed-1378",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.509903313490213e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3211,
+        "window_start": 5613,
+        "window_end": 6216,
+        "routing_changed": true,
+        "completed_trips": 206,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6216,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 224,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004464285714285714
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.002325581395348837,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0079-seed-1379",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.7319479184152442e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 236,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6222,
+        "window_start": 8622,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 262,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0080-seed-1380",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.728750807065808e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 177,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 254,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0081-seed-1381",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.1102230246251565e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 227,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6223,
+        "window_start": 8624,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 300,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0082-seed-1382",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.419486915845482e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3204,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 182,
+        "departed_before_confirmation": 2,
+        "fraction": 0.01098901098901099
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6225,
+        "window_start": 8628,
+        "window_end": 9228,
+        "routing_changed": true,
+        "completed_trips": 200,
+        "departed_before_confirmation": 1,
+        "fraction": 0.005
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.007853403141361256,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0083-seed-1383",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.6415315207705135e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 194,
+        "departed_before_confirmation": 1,
+        "fraction": 0.005154639175257732
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 284,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0020920502092050207,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0084-seed-1384",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.551115123125783e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3211,
+        "window_start": 5612,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 200,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 196,
+        "departed_before_confirmation": 1,
+        "fraction": 0.00510204081632653
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0025252525252525255,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0085-seed-1385",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 8.926193117986259e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3211,
+        "window_start": 5614,
+        "window_end": 6217,
+        "routing_changed": true,
+        "completed_trips": 225,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0044444444444444444
+      },
+      {
+        "decision_step": 6217,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 224,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0022271714922048997,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0086-seed-1386",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 4.263256414560601e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 190,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6222,
+        "window_start": 8624,
+        "window_end": 9227,
+        "routing_changed": true,
+        "completed_trips": 290,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0087-seed-1387",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 6.128431095930864e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6212,
+        "routing_changed": true,
+        "completed_trips": 240,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6212,
+        "confirmed_step": 6225,
+        "window_start": 8627,
+        "window_end": 9229,
+        "routing_changed": true,
+        "completed_trips": 253,
+        "departed_before_confirmation": 3,
+        "fraction": 0.011857707509881422
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.006085192697768763,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0088-seed-1388",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 3.4638958368304884e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3212,
+        "window_start": 5615,
+        "window_end": 6218,
+        "routing_changed": true,
+        "completed_trips": 241,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004149377593360996
+      },
+      {
+        "decision_step": 6218,
+        "confirmed_step": 6220,
+        "window_start": 8622,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 240,
+        "departed_before_confirmation": 5,
+        "fraction": 0.020833333333333332
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.012474012474012475,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0089-seed-1389",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.0347278589506459e-13,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 202,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8624,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 210,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004761904761904762
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0024271844660194173,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0090-seed-1390",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.6201263381153694e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5612,
+        "window_end": 6214,
+        "routing_changed": true,
+        "completed_trips": 213,
+        "departed_before_confirmation": 3,
+        "fraction": 0.014084507042253521
+      },
+      {
+        "decision_step": 6214,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9225,
+        "routing_changed": true,
+        "completed_trips": 290,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.005964214711729622,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0091-seed-1391",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.062616992290714e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3212,
+        "window_start": 5613,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 187,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8623,
+        "window_end": 9226,
+        "routing_changed": true,
+        "completed_trips": 269,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0092-seed-1392",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.3092638912203256e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 198,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 244,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0093-seed-1393",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.4424906541753444e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3211,
+        "window_start": 5613,
+        "window_end": 6215,
+        "routing_changed": true,
+        "completed_trips": 226,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6215,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 245,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004081632653061225
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0021231422505307855,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0094-seed-1394",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 9.325873406851315e-15,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3202,
+        "confirmed_step": 3211,
+        "window_start": 5614,
+        "window_end": 6217,
+        "routing_changed": true,
+        "completed_trips": 212,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6217,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9224,
+        "routing_changed": true,
+        "completed_trips": 272,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0095-seed-1395",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.995204332975845e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6213,
+        "routing_changed": true,
+        "completed_trips": 226,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6213,
+        "confirmed_step": 6225,
+        "window_start": 8627,
+        "window_end": 9228,
+        "routing_changed": true,
+        "completed_trips": 230,
+        "departed_before_confirmation": 2,
+        "fraction": 0.008695652173913044
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0043859649122807015,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0096-seed-1396",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.4654943925052066e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3207,
+        "confirmed_step": 3212,
+        "window_start": 5614,
+        "window_end": 6217,
+        "routing_changed": true,
+        "completed_trips": 232,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6217,
+        "confirmed_step": 6220,
+        "window_start": 8621,
+        "window_end": 9222,
+        "routing_changed": true,
+        "completed_trips": 231,
+        "departed_before_confirmation": 1,
+        "fraction": 0.004329004329004329
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0021598272138228943,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0097-seed-1397",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.6645352591003757e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3201,
+        "confirmed_step": 3210,
+        "window_start": 5611,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 199,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6221,
+        "window_start": 8621,
+        "window_end": 9221,
+        "routing_changed": true,
+        "completed_trips": 239,
+        "departed_before_confirmation": 1,
+        "fraction": 0.0041841004184100415
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.00228310502283105,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0098-seed-1398",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 2.531308496145357e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3206,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6210,
+        "routing_changed": true,
+        "completed_trips": 224,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6210,
+        "confirmed_step": 6224,
+        "window_start": 8627,
+        "window_end": 9229,
+        "routing_changed": true,
+        "completed_trips": 243,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0099-seed-1399",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 1.9095836023552692e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3200,
+        "confirmed_step": 3210,
+        "window_start": 5610,
+        "window_end": 6211,
+        "routing_changed": true,
+        "completed_trips": 212,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      },
+      {
+        "decision_step": 6211,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9223,
+        "routing_changed": true,
+        "completed_trips": 250,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0,
+    "changed_routing_windows_over_eight_percent": 0
+  },
+  {
+    "episode": "episode-0100-seed-1400",
+    "transitions": 2,
+    "windows_checked": 3,
+    "maximum_mean_error": 5.0182080713057076e-14,
+    "maximum_statistic_error": 0,
+    "reward_windows_checked": 2,
+    "maximum_reward_error": 0,
+    "carryover_windows": [
+      {
+        "decision_step": 3203,
+        "confirmed_step": 3210,
+        "window_start": 5613,
+        "window_end": 6216,
+        "routing_changed": true,
+        "completed_trips": 171,
+        "departed_before_confirmation": 1,
+        "fraction": 0.005847953216374269
+      },
+      {
+        "decision_step": 6216,
+        "confirmed_step": 6220,
+        "window_start": 8620,
+        "window_end": 9220,
+        "routing_changed": true,
+        "completed_trips": 239,
+        "departed_before_confirmation": 0,
+        "fraction": 0.0
+      }
+    ],
+    "changed_routing_carryover_fraction": 0.0024390243902439024,
+    "changed_routing_windows_over_eight_percent": 0
+  }
+]

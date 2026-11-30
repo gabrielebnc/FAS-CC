@@ -3037,6 +3037,47 @@
           "bytes": 493
         }
       }
+    },
+    {
+      "path": "sac/experiments/sac-200-cc2-negative/checkpoint-000200",
+      "model_sha256": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8",
+      "model_bytes": 216125,
+      "progress": {
+        "transitions": 200,
+        "gradient_updates": 672,
+        "next_simulator_seed": 1401,
+        "learner_seed": 0,
+        "boundary": "fresh_episode",
+        "packages": {
+          "stable-baselines3": "2.9.2",
+          "torch": "2.15.0",
+          "gymnasium": "1.4.0",
+          "numpy": "2.5.5",
+          "requests": "2.34.2"
+        }
+      },
+      "files": {
+        "model.zip": {
+          "sha256": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8",
+          "bytes": 216125
+        },
+        "progress.json": {
+          "sha256": "4f570fa6ef912b56c6574655d654bca5337d26613a5c15028e58e3457b40a4df",
+          "bytes": 286
+        },
+        "replay.pkl": {
+          "sha256": "41c6b7adc649c34e1632cfe6328d7c5b2cb832669f2d38e48ffb1e98ee4b3b21",
+          "bytes": 3801581
+        },
+        "rng.pt": {
+          "sha256": "edffce86d4dd68fb98f2306e3d674a78ecf5606feff7430e17fe39c7ed854528",
+          "bytes": 14413
+        },
+        "settings.json": {
+          "sha256": "8116f417f87d29ae5e4292527a835c71a77659012c6877f4fbd0a078acbfcce0",
+          "bytes": 762
+        }
+      }
     }
   ],
   "deployment_checkpoints": [
@@ -3138,9 +3179,41 @@
         "rerouting"
       ],
       "gradient_updates": 1
+    },
+    {
+      "path": "sac/experiments/sac-200-cc2-negative-submission/checkpoint.json",
+      "sha256": "f6a8ec6bc92345673cc65ed1216ad70318d55002b370a6f905c43f7430cecfa4",
+      "model_id": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8",
+      "features": [
+        "overhead",
+        "completion_rate",
+        "population",
+        "population_trend",
+        "exploration",
+        "rerouting",
+        "overhead_trend"
+      ],
+      "gradient_updates": 672
+    },
+    {
+      "path": "sac/experiments/sac-200-scenario-median-submission/checkpoint.json",
+      "sha256": "b7dcf0bbbe2e29a6db84c49de7ba11fd7f2f899b1319ff51e31b345cbd822426",
+      "model_id": "747dba76a2a4177db71a9dde29df1098a3b91b40e0d29312ba59b1d26441eaac",
+      "features": [
+        "overhead",
+        "completion_rate",
+        "population",
+        "population_trend",
+        "exploration",
+        "rerouting",
+        "overhead_trend"
+      ],
+      "gradient_updates": 672
     }
   ],
-  "latest_comparison": "sac/experiments/comparison-scenario-200/results.json",
-  "latest_training": "sac/experiments/sac-200-scenario-trend/training_result.json",
-  "retained_artifacts": "Training sources and settings, model and optimizer archives, replay buffers, RNG states, raw trip records, measurements, diagnostics, historical runs, and plots."
+  "latest_comparison": "sac/experiments/comparison-cc2-negative-200/results.json",
+  "latest_training": "sac/experiments/sac-200-cc2-negative/training_result.json",
+  "retained_artifacts": "Training sources and settings, model and optimizer archives, replay buffers, RNG states, raw trip records, measurements, diagnostics, historical runs, and plots.",
+  "updated_date": "2026-11-30",
+  "latest_training_retention": "Final full checkpoint, deployment bundle, source snapshot, learning log, resolved settings and aggregate audits. Intermediate checkpoints and raw training-episode logs remain local."
 }

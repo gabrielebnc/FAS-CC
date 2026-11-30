@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "completed_runs": 9,
+  "total_runs": 9,
+  "started_utc": "2026-11-30T19:18:33.669001+00:00",
+  "current_seed": 1503,
+  "current_policy": "negative-sac-200",
+  "phase": "complete",
+  "finished_utc": "2026-11-30T19:55:01.717138+00:00"
+}

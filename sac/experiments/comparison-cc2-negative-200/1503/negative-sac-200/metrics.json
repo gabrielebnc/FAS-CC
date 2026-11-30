@@ -1,0 +1,15 @@
+{
+  "policy": "negative-sac-200",
+  "seed": 1503,
+  "ticks": 10000,
+  "completed_trips": 3849,
+  "mean_overhead": 2.8443458324237194,
+  "median_overhead": 2.163202964700284,
+  "p95_overhead": 6.53088499278091,
+  "complaint_rate": 0.19381657573395686,
+  "configuration_changes": 2,
+  "wall_seconds": 215.94715358299436,
+  "published_overhead": 2.843607041298426,
+  "teleports": 510,
+  "model_id": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8"
+}

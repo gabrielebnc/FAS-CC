@@ -1,4 +1,5 @@
 from app import Config
+from uuid import uuid4
 
 from app.entity.Car import Car
 
@@ -17,6 +18,7 @@ class CarRegistry(object):
 
     # the total amount of cars that should be in the system
     totalCarCounter = Config.totalCarCounter
+    tripRunID = uuid4().hex
     # always increasing counter for carIDs
     carIndexCounter = 0
     # list of all cars

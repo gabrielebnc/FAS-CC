@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from statistics import median
 
 
 def verify(directory):
@@ -24,18 +25,35 @@ def verify(directory):
                 raise ValueError("Reward window includes unsettled completions")
             if record["confirmed_step"] < record["decision_step"]:
                 raise ValueError("Application confirmation precedes decision")
-    maximum = 0
+    maximum = maximum_statistic = maximum_reward = 0
+    reward_windows_checked = 0
     for window in windows:
         events = [trip for trip in trips if window["start_step"] < trip["tick"] <= window["end_step"]]
         if len(events) != window["completed_trips"]:
             raise ValueError("Window trip count disagrees with raw events")
         if events:
-            exact = sum(trip["overhead"] for trip in events) / len(events)
-            maximum = max(maximum, abs(exact - window["overhead"]))
+            values = [trip["overhead"] for trip in events]
+            exact_mean = sum(values) / len(values)
+            maximum = max(maximum, abs(exact_mean - window.get("mean_overhead", window["overhead"])))
+            statistic = window.get("overhead_statistic", "mean")
+            if statistic not in ("mean", "median"):
+                raise ValueError("Unknown overhead statistic in the recorded window")
+            exact = median(values) if statistic == "median" else exact_mean
+            maximum_statistic = max(maximum_statistic, abs(exact - window["overhead"]))
             if not math.isclose(exact, window["overhead"], rel_tol=1e-8, abs_tol=1e-8):
                 raise ValueError("Window overhead disagrees with raw events")
+            if not math.isclose(exact_mean, window.get("mean_overhead", exact_mean), rel_tol=1e-8, abs_tol=1e-8):
+                raise ValueError("Window mean diagnostic disagrees with raw events")
         record = by_window.get((window["start_step"], window["end_step"]))
         if record is not None:
+            if "normalized_overhead" in record:
+                expected = -record["next_state"][0] - record["throughput_penalty"]
+                error = abs(record["reward"] - expected)
+                maximum_reward = max(maximum_reward, error)
+                if (not math.isclose(record["normalized_overhead"], record["next_state"][0], rel_tol=1e-8, abs_tol=1e-8)
+                        or not math.isclose(record["reward"], expected, rel_tol=1e-8, abs_tol=1e-8)):
+                    raise ValueError("Reward disagrees with normalized overhead and throughput penalty")
+                reward_windows_checked += 1
             old = sum(trip["departure_tick"] < record["confirmed_step"] for trip in events)
             changed = any(not math.isclose(record["old_configuration"][key], record["requested_configuration"][key])
                           for key in ("exploration_percentage", "re_route_every_ticks"))
@@ -48,6 +66,8 @@ def verify(directory):
     total = sum(window["completed_trips"] for window in changed)
     old = sum(window["departed_before_confirmation"] for window in changed)
     return dict(transitions=len(transitions), windows_checked=len(windows), maximum_mean_error=maximum,
+                maximum_statistic_error=maximum_statistic,
+                reward_windows_checked=reward_windows_checked, maximum_reward_error=maximum_reward,
                 carryover_windows=carryover,
                 changed_routing_carryover_fraction=old / total if total else None,
                 changed_routing_windows_over_eight_percent=sum(window["fraction"] > .08 for window in changed))

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from .routers import adaptation_options, adaptation_options_schema, execute_schema, monitor_schema, monitor, execute
-from .connectors import KafkaConsumerMonitor
+from .connectors import KafkaConsumerMonitor, KafkaConsumerTrips
 from contextlib import asynccontextmanager
 import asyncio
 
@@ -8,6 +8,7 @@ import asyncio
 async def startup(app: FastAPI):
     await asyncio.sleep(5)
     asyncio.create_task(KafkaConsumerMonitor.connect())
+    asyncio.create_task(KafkaConsumerTrips.connect())
     yield
 
 app = FastAPI(lifespan=startup)

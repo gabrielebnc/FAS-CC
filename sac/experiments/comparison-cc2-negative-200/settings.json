@@ -1,0 +1,140 @@
+{
+  "seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "ticks": 10000,
+  "initial": {
+    "route_random_sigma": 0.2,
+    "exploration_percentage": 0.0,
+    "max_speed_and_length_factor": 1,
+    "average_edge_duration_factor": 1,
+    "freshness_update_factor": 10,
+    "freshness_cut_off_value": 1000,
+    "re_route_every_ticks": 60,
+    "total_car_counter": 750,
+    "edge_average_influence": 140
+  },
+  "models": {
+    "previous-sac-200": {
+      "source": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-scenario-median-submission",
+      "model_id": "747dba76a2a4177db71a9dde29df1098a3b91b40e0d29312ba59b1d26441eaac",
+      "checkpoint_sha256": "b7dcf0bbbe2e29a6db84c49de7ba11fd7f2f899b1319ff51e31b345cbd822426",
+      "features": [
+        "overhead",
+        "completion_rate",
+        "population",
+        "population_trend",
+        "exploration",
+        "rerouting",
+        "overhead_trend"
+      ],
+      "measurement_statistic": "median",
+      "settings": {
+        "settlement_ticks": 2400,
+        "window_ticks": 600,
+        "warmup_ticks": 200,
+        "overhead_scale": 2.313854565302731,
+        "rate_scale": 0.3096153846153846,
+        "rate_floor": 0.2723333333333333,
+        "population_scale": 750,
+        "trend_ticks": 600,
+        "exploration_max": 0.1,
+        "reroute_min": 30,
+        "reroute_max": 150,
+        "throughput_weight": 1.0,
+        "retry_ticks": 200,
+        "max_attempts": 3,
+        "version": "relative-median-overhead-v1",
+        "calibration": "median scale from scenario training seeds 501-550; prior rate calibration retained",
+        "zero_exploration_for_negative_actions": true,
+        "reroute_midpoint": 60,
+        "include_overhead_trend": true,
+        "overhead_statistic": "median"
+      }
+    },
+    "negative-sac-200": {
+      "source": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative-submission",
+      "model_id": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8",
+      "checkpoint_sha256": "f6a8ec6bc92345673cc65ed1216ad70318d55002b370a6f905c43f7430cecfa4",
+      "features": [
+        "overhead",
+        "completion_rate",
+        "population",
+        "population_trend",
+        "exploration",
+        "rerouting",
+        "overhead_trend"
+      ],
+      "measurement_statistic": "median",
+      "settings": {
+        "settlement_ticks": 2400,
+        "window_ticks": 600,
+        "warmup_ticks": 200,
+        "overhead_scale": 2.313854565302731,
+        "rate_scale": 0.3096153846153846,
+        "rate_floor": 0.2723333333333333,
+        "population_scale": 750,
+        "trend_ticks": 600,
+        "exploration_max": 0.1,
+        "reroute_min": 10,
+        "reroute_max": 150,
+        "throughput_weight": 1.0,
+        "retry_ticks": 200,
+        "max_attempts": 3,
+        "version": "negative-normalized-median-overhead-v1",
+        "calibration": "median scale from scenario training seeds 501-550; prior rate calibration retained",
+        "zero_exploration_for_negative_actions": false,
+        "reroute_midpoint": 60,
+        "include_overhead_trend": true,
+        "overhead_statistic": "median",
+        "reward_mode": "negative_normalized_overhead",
+        "fixed_freshness_cutoff": 1000
+      }
+    }
+  },
+  "scenario": {
+    "enabled": true,
+    "horizon_ticks": 10000,
+    "initial_target_cars": 750,
+    "population_change": {
+      "tick": 2000,
+      "target_cars": 900
+    },
+    "corridor": {
+      "edges": [
+        "2788#0",
+        "-2788#0",
+        "gneE35",
+        "-gneE35"
+      ],
+      "close_tick": 3000,
+      "reopen_tick": 7000,
+      "closed_max_speed_m_per_s": 1,
+      "restored_max_speed_m_per_s": 25
+    },
+    "sumo_teleport_wait_seconds": 120,
+    "schedule": "Literal local CC2 test from wiki/cc2-grid.md, repeated on fresh seeds.",
+    "information_available_to_actor": "Seven traffic and configuration features. Event schedule and road identities are absent from the actor inputs.",
+    "mode": "cc2",
+    "runtime_added_car_clock": "The supplied CC2 hook calls applyCarCounter() without a tick. The added cars keep the upstream tick-0 first-trip clocks."
+  },
+  "fixed_initial": {
+    "route_random_sigma": 0.2,
+    "exploration_percentage": 0.0,
+    "max_speed_and_length_factor": 1,
+    "average_edge_duration_factor": 1,
+    "freshness_update_factor": 10,
+    "freshness_cut_off_value": 1000,
+    "re_route_every_ticks": 10,
+    "total_car_counter": 750,
+    "edge_average_influence": 140
+  },
+  "fixed_freshness_cutoff": 1000,
+  "previous_actor_note": "Original previous weights, action mapping and timing; all runs start with freshness cutoff 1000, which this actor preserves.",
+  "policy_timing": "Each frozen actor uses its own checkpoint's settlement and measurement settings.",
+  "primary_metric": "Equal-seed average of whole-run individual-trip median overhead",
+  "plot_aggregation": "Each seed has exact trip medians per interval and cumulatively. Lines average those three per-seed medians.",
+  "interpretation": "Three matched fresh seeds, one stochastic execution per policy and seed. Completed smart-car trips only. Multiple training changes and different training scenarios prevent attributing differences to one change. All policies use freshness cutoff 1000."
+}

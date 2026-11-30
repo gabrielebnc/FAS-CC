@@ -1,0 +1,16 @@
+{
+  "pid": 88167,
+  "launched_at": "2026-11-30T10:57:07.843642+00:00",
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/Users/gbianchi/uni/adapsw/sac/.venv/bin/python",
+    "-u",
+    "/Users/gbianchi/uni/adapsw/sac/experiments/train-cc2-negative-200.py"
+  ],
+  "settings": "/Users/gbianchi/uni/adapsw/sac/SAC_SETTINGS_cc2_negative_200.json",
+  "settings_sha256": "07a19f4a7e24444157a6fc3832934691604968f092a79f0d6d6bf833c85e6602",
+  "log": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative.log",
+  "status": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative-job.json",
+  "output": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative"
+}

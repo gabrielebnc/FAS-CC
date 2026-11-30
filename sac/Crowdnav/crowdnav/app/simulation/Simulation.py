@@ -42,7 +42,10 @@ class Simulation(object):
     @classmethod
     def applyTestScenario(cls):
         """Apply events before the named simulation step when explicitly enabled."""
-        if os.environ.get("CROWDNAV_TEST_SCENARIO") != "1":
+        mode = os.environ.get("CROWDNAV_TEST_SCENARIO")
+        if mode == "cc2":
+            return cls.applyCodeChallenge2Scenario()
+        if mode != "1":
             return
         if cls.tick == 2000:
             CarRegistry.totalCarCounter = 1000
@@ -65,6 +68,29 @@ class Simulation(object):
             event = dict(tick=cls.tick, event="corridor_reopened", edges=cls.scenarioEdges,
                          lane_speeds={lane: traci.lane.getMaxSpeed(lane)
                                       for lane in cls.scenarioLaneSpeeds})
+        else:
+            return
+        cls.scenarioEvents.append(event)
+        print("Local test scenario " + json.dumps(event), flush=True)
+
+    # Code Challenge 2 local test scenario, copied literally from the assignment:
+    # the car counter call keeps its default tick, and speeds are set per edge.
+    cc2Edges = ("2788#0", "-2788#0", "gneE35", "-gneE35")
+
+    @classmethod
+    def applyCodeChallenge2Scenario(cls):
+        if cls.tick == 2000:
+            CarRegistry.totalCarCounter = 900
+            CarRegistry.applyCarCounter()
+            event = dict(tick=cls.tick, event="population_set", target_cars=900)
+        elif cls.tick in (3000, 7000):
+            speed = 1.0 if cls.tick == 3000 else 25.0
+            for edge in cls.cc2Edges:
+                traci.edge.setMaxSpeed(edge, speed)
+            event = dict(tick=cls.tick, event="edges_max_speed", edges=cls.cc2Edges, speed=speed,
+                         lane_speeds={lane: traci.lane.getMaxSpeed(lane)
+                                      for edge in cls.cc2Edges
+                                      for lane in (edge + "_0", edge + "_1")})
         else:
             return
         cls.scenarioEvents.append(event)
@@ -225,6 +251,7 @@ class Simulation(object):
             "edge_average_influence": RoutingEdge.edgeAverageInfluence
         }
         simulationDetails = {
+            "trip_run_id": CarRegistry.tripRunID,
             "car_stats": monitorTrip,
             "configs": monitorConfigs
         } 

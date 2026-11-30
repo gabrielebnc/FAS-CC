@@ -1,5 +1,11 @@
 # SAC adaptation for CrowdNav
 
+The latest archived trial is the [200-window CC2 negative-median experiment](experiments/sac-200-cc2-negative/README.md), with [full settings](SAC_SETTINGS_cc2_negative_200.json) and [held-out comparisons](experiments/comparison-cc2-negative-200/README.md). Historical defaults below describe the initial implementation; each checkpoint retains its own settings.
+
+The median-overhead attempt uses the bundled CrowdNav trip-data extension. `GET /monitor/` includes a simulator run identifier, and `GET /monitor/trips?run_id=...&start_count=...&end_count=...` returns individual overheads for the exact completed-trip interval. Median checkpoints require this API capability in deployment. The actor bundle still contains the three Python files, requirements and checkpoint. [Median attempt settings](SAC_SETTINGS_scenario_median_200.json)
+
+The controller computes the median directly from all trips in each measured interval. It validates the trip count and overhead sum against the cumulative monitor, freezes the window end while the trip consumer catches up, and records the selected statistic in each window. The API retains 20,000 indexed trips for each of two simulator runs. HTTP 503 indicates delivery is catching up, while unavailable historical data ends the attempt explicitly.
+
 [Checkpoint settings and artifact paths for the two 200-transition runs](CHECKPOINTS.md)
 
 For a new run using the zero-exploration action mapping, set

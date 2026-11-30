@@ -1,0 +1,129 @@
+{
+  "seed": 1503,
+  "final_step": 10000,
+  "trip_count": 4039,
+  "trip_run_id": "31043bf8757a4fefa2b891c518dddd1e",
+  "configs": [
+    {
+      "step": 1,
+      "configuration": {
+        "exploration_percentage": 0.0,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 60,
+        "total_car_counter": 750,
+        "edge_average_influence": 140
+      }
+    },
+    {
+      "step": 2000,
+      "configuration": {
+        "exploration_percentage": 0.0,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 60,
+        "total_car_counter": 900,
+        "edge_average_influence": 140
+      }
+    },
+    {
+      "step": 3210,
+      "configuration": {
+        "exploration_percentage": 0.0,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 32,
+        "total_car_counter": 900,
+        "edge_average_influence": 140
+      }
+    },
+    {
+      "step": 6220,
+      "configuration": {
+        "exploration_percentage": 0.02252007997329776,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 33,
+        "total_car_counter": 900,
+        "edge_average_influence": 140
+      }
+    }
+  ],
+  "warmup_ticks": 200,
+  "smart_car_percentage": 0.2,
+  "map": "./app/map/eichstaedt.net.xml",
+  "sumo_version": [
+    20,
+    "SUMO 1.18.0"
+  ],
+  "published_overhead": 2.743087623917463,
+  "published_duration": 463.1853960396041,
+  "scenario_events": [
+    {
+      "tick": 2000,
+      "event": "population_set",
+      "target_cars": 900
+    },
+    {
+      "tick": 3000,
+      "event": "edges_max_speed",
+      "edges": [
+        "2788#0",
+        "-2788#0",
+        "gneE35",
+        "-gneE35"
+      ],
+      "speed": 1.0,
+      "lane_speeds": {
+        "2788#0_0": 1.0,
+        "2788#0_1": 1.0,
+        "-2788#0_0": 1.0,
+        "-2788#0_1": 1.0,
+        "gneE35_0": 1.0,
+        "gneE35_1": 1.0,
+        "-gneE35_0": 1.0,
+        "-gneE35_1": 1.0
+      }
+    },
+    {
+      "tick": 7000,
+      "event": "edges_max_speed",
+      "edges": [
+        "2788#0",
+        "-2788#0",
+        "gneE35",
+        "-gneE35"
+      ],
+      "speed": 25.0,
+      "lane_speeds": {
+        "2788#0_0": 25.0,
+        "2788#0_1": 25.0,
+        "-2788#0_0": 25.0,
+        "-2788#0_1": 25.0,
+        "gneE35_0": 25.0,
+        "gneE35_1": 25.0,
+        "-gneE35_0": 25.0,
+        "-gneE35_1": 25.0
+      }
+    }
+  ],
+  "teleports": 427,
+  "mean_overhead": 2.7437667741090768,
+  "median_overhead": 2.1921520008452555,
+  "p95_overhead": 6.062806360279733,
+  "mean_duration": 463.30007427581086,
+  "p95_duration": 1133.0,
+  "complaint_rate": 0.1988115870264917
+}

@@ -1,0 +1,8 @@
+{
+  "changed_routing_windows": 198,
+  "measured_completions": 46058,
+  "departed_before_confirmation": 100,
+  "fraction": 0.002171175474401841,
+  "windows_over_eight_percent": 0,
+  "interpretation": "Departure-based diagnostic of original reward windows. All measured trips contribute to the reward."
+}

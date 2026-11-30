@@ -1,0 +1,15 @@
+{
+  "policy": "static",
+  "seed": 1502,
+  "ticks": 10000,
+  "completed_trips": 3675,
+  "mean_overhead": 2.778536352672694,
+  "median_overhead": 2.127305099998622,
+  "p95_overhead": 6.360689672145145,
+  "complaint_rate": 0.19047619047619047,
+  "configuration_changes": 0,
+  "wall_seconds": 282.1009532919852,
+  "published_overhead": 2.777780494034851,
+  "teleports": 529,
+  "model_id": null
+}

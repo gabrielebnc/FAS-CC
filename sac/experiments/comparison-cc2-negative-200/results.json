@@ -1,0 +1,82 @@
+{
+  "primary_metric": "whole-run median overhead",
+  "summary": [
+    {
+      "policy": "static",
+      "seeds": 3,
+      "published_overhead": 2.7913248616946733,
+      "median_overhead": 2.1488592561732527,
+      "mean_overhead": 2.7920383816283505,
+      "p95_overhead": 6.41709558919943,
+      "completed_trips": 3922.3333333333335,
+      "complaint_rate": 0.19021240488990818,
+      "teleports": 561
+    },
+    {
+      "policy": "previous-sac-200",
+      "seeds": 3,
+      "published_overhead": 2.7366397742065174,
+      "median_overhead": 2.1411086505626327,
+      "mean_overhead": 2.737349724443562,
+      "p95_overhead": 6.108340255427543,
+      "completed_trips": 3868,
+      "complaint_rate": 0.1889231844069905,
+      "teleports": 434.6666666666667
+    },
+    {
+      "policy": "negative-sac-200",
+      "seeds": 3,
+      "published_overhead": 2.7835540944180392,
+      "median_overhead": 2.147469424361004,
+      "mean_overhead": 2.7842826633147086,
+      "p95_overhead": 6.290834571241513,
+      "completed_trips": 3820.3333333333335,
+      "complaint_rate": 0.19002976452260054,
+      "teleports": 509
+    }
+  ],
+  "paired": [
+    {
+      "seed": 1501,
+      "policy": "previous-sac-200",
+      "median_reduction_vs_fixed_percent": 1.6052735781945153,
+      "mean_reduction_vs_fixed_percent": 1.6459651203381653,
+      "extra_completed_trips": 124
+    },
+    {
+      "seed": 1501,
+      "policy": "negative-sac-200",
+      "median_reduction_vs_fixed_percent": 0.14095618365575718,
+      "mean_reduction_vs_fixed_percent": -1.1333784637707647,
+      "extra_completed_trips": -53
+    },
+    {
+      "seed": 1502,
+      "policy": "previous-sac-200",
+      "median_reduction_vs_fixed_percent": -0.291121315351728,
+      "mean_reduction_vs_fixed_percent": 0.4808756779810607,
+      "extra_completed_trips": -103
+    },
+    {
+      "seed": 1502,
+      "policy": "negative-sac-200",
+      "median_reduction_vs_fixed_percent": -1.0814919702460564,
+      "mean_reduction_vs_fixed_percent": 1.782502274816303,
+      "extra_completed_trips": 121
+    },
+    {
+      "seed": 1503,
+      "policy": "previous-sac-200",
+      "median_reduction_vs_fixed_percent": -0.21843313892406918,
+      "mean_reduction_vs_fixed_percent": 3.701621415267868,
+      "extra_completed_trips": -184
+    },
+    {
+      "seed": 1503,
+      "policy": "negative-sac-200",
+      "median_reduction_vs_fixed_percent": 1.1050275710141308,
+      "mean_reduction_vs_fixed_percent": 0.17158368513889222,
+      "extra_completed_trips": -374
+    }
+  ]
+}

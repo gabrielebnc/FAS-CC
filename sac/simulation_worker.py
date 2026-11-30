@@ -51,7 +51,9 @@ def main():
     Config.totalCarCounter = CarRegistry.totalCarCounter = initial["total_car_counter"]
     configs, trip_count = [], 0
     teleports = 0
-    scenario = os.environ.get("CROWDNAV_TEST_SCENARIO") == "1"
+    scenario_mode = os.environ.get("CROWDNAV_TEST_SCENARIO")
+    scenario = scenario_mode in ("1", "cc2")
+    scenario_cars = 900 if scenario_mode == "cc2" else 1000
     current_trip = {}
     original_arrival = Car.setArrived
     original_publish = RTXForward.publish
@@ -78,7 +80,7 @@ def main():
             teleports += traci.simulation.getStartingTeleportNumber()
             if not configs and config != initial:
                 raise RuntimeError(f"Wrong initial configuration: {config}")
-            expected_cars = 1000 if scenario and step >= 2000 else initial["total_car_counter"]
+            expected_cars = scenario_cars if scenario and step >= 2000 else initial["total_car_counter"]
             if config["total_car_counter"] != expected_cars:
                 raise RuntimeError("Controller changed the workload")
             if not configs or configs[-1]["configuration"] != config:
@@ -108,6 +110,7 @@ def main():
             if CarRegistry.totalTrips != trip_count:
                 raise RuntimeError("Trip recording disagrees with simulator count")
             result = dict(seed=seed, final_step=Simulation.tick, trip_count=trip_count,
+                          trip_run_id=CarRegistry.tripRunID,
                           configs=configs, warmup_ticks=Config.initialWaitTicks,
                           smart_car_percentage=Config.smartCarPercentage, map=Config.sumoNet,
                           sumo_version=traci.getVersion(),

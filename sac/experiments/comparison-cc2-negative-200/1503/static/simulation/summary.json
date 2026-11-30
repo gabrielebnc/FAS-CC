@@ -1,0 +1,101 @@
+{
+  "seed": 1503,
+  "final_step": 10000,
+  "trip_count": 4223,
+  "trip_run_id": "d710a0c4ee2547d6917fe115c7336db3",
+  "configs": [
+    {
+      "step": 1,
+      "configuration": {
+        "exploration_percentage": 0.0,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 10,
+        "total_car_counter": 750,
+        "edge_average_influence": 140
+      }
+    },
+    {
+      "step": 2000,
+      "configuration": {
+        "exploration_percentage": 0.0,
+        "route_random_sigma": 0.2,
+        "max_speed_and_length_factor": 1,
+        "average_edge_duration_factor": 1,
+        "freshness_update_factor": 10,
+        "freshness_cut_off_value": 1000,
+        "re_route_every_ticks": 10,
+        "total_car_counter": 900,
+        "edge_average_influence": 140
+      }
+    }
+  ],
+  "warmup_ticks": 200,
+  "smart_car_percentage": 0.2,
+  "map": "./app/map/eichstaedt.net.xml",
+  "sumo_version": [
+    20,
+    "SUMO 1.18.0"
+  ],
+  "published_overhead": 2.848560119522448,
+  "published_duration": 466.77272727272714,
+  "scenario_events": [
+    {
+      "tick": 2000,
+      "event": "population_set",
+      "target_cars": 900
+    },
+    {
+      "tick": 3000,
+      "event": "edges_max_speed",
+      "edges": [
+        "2788#0",
+        "-2788#0",
+        "gneE35",
+        "-gneE35"
+      ],
+      "speed": 1.0,
+      "lane_speeds": {
+        "2788#0_0": 1.0,
+        "2788#0_1": 1.0,
+        "-2788#0_0": 1.0,
+        "-2788#0_1": 1.0,
+        "gneE35_0": 1.0,
+        "gneE35_1": 1.0,
+        "-gneE35_0": 1.0,
+        "-gneE35_1": 1.0
+      }
+    },
+    {
+      "tick": 7000,
+      "event": "edges_max_speed",
+      "edges": [
+        "2788#0",
+        "-2788#0",
+        "gneE35",
+        "-gneE35"
+      ],
+      "speed": 25.0,
+      "lane_speeds": {
+        "2788#0_0": 25.0,
+        "2788#0_1": 25.0,
+        "-2788#0_0": 25.0,
+        "-2788#0_1": 25.0,
+        "gneE35_0": 25.0,
+        "gneE35_1": 25.0,
+        "-gneE35_0": 25.0,
+        "-gneE35_1": 25.0
+      }
+    }
+  ],
+  "teleports": 632,
+  "mean_overhead": 2.8492346542417217,
+  "median_overhead": 2.187374051045546,
+  "p95_overhead": 6.6805949753891,
+  "mean_duration": 466.8832583471466,
+  "p95_duration": 1164.8999999999996,
+  "complaint_rate": 0.19535874970400188
+}

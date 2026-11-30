@@ -90,6 +90,8 @@ class Car:
             msg["tick"] = tick
             msg["overhead"] = tripOverhead
             msg["complaint"] = complaint
+            msg["trip_run_id"] = CarRegistry.tripRunID
+            msg["trip_index"] = CarRegistry.totalTrips
             RTXForward.publish(msg, Config.kafkaTopicTrips)
             
         # if car is still enabled, restart it in the simulation

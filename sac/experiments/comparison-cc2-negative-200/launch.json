@@ -1,0 +1,19 @@
+{
+  "pid": 98756,
+  "started_utc": "2026-11-30T19:18:33.159457+00:00",
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/Users/gbianchi/uni/adapsw/sac/.venv/bin/python",
+    "-u",
+    "/Users/gbianchi/uni/adapsw/sac/experiments/comparison-cc2-negative-200/evaluate.py"
+  ],
+  "total_runs": 9,
+  "seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "log": "/Users/gbianchi/uni/adapsw/sac/experiments/comparison-cc2-negative-200/evaluation.log",
+  "output": "/Users/gbianchi/uni/adapsw/sac/experiments/comparison-cc2-negative-200"
+}

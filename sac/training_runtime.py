@@ -83,7 +83,8 @@ class DockerRun:
                              depends_on={"kafka": {"condition": "service_healthy"}},
                              entrypoint=["python", "/results/simulation_worker.py"],
                              environment=dict(SIMULATION_SEED=str(self.seed), SIMULATION_TICKS=str(self.ticks),
-                                              CROWDNAV_TEST_SCENARIO="1" if self.scenario else "0",
+                                              CROWDNAV_TEST_SCENARIO=(self.scenario if isinstance(self.scenario, str)
+                                                                      else "1" if self.scenario else "0"),
                                               PYTHONHASHSEED=str(self.seed), PYTHONUNBUFFERED="1"),
                              volumes=[mount(ROOT / "Crowdnav/crowdnav", "/app"),
                                       mount(self.directory / "knobs.json", "/app/knobs.json"),

@@ -1,0 +1,32 @@
+{
+  "transitions": 2,
+  "windows_checked": 3,
+  "maximum_mean_error": 2.531308496145357e-14,
+  "maximum_statistic_error": 0,
+  "reward_windows_checked": 0,
+  "maximum_reward_error": 0,
+  "carryover_windows": [
+    {
+      "decision_step": 3207,
+      "confirmed_step": 3210,
+      "window_start": 5610,
+      "window_end": 6210,
+      "routing_changed": true,
+      "completed_trips": 203,
+      "departed_before_confirmation": 0,
+      "fraction": 0.0
+    },
+    {
+      "decision_step": 6210,
+      "confirmed_step": 6224,
+      "window_start": 8627,
+      "window_end": 9229,
+      "routing_changed": true,
+      "completed_trips": 287,
+      "departed_before_confirmation": 0,
+      "fraction": 0.0
+    }
+  ],
+  "changed_routing_carryover_fraction": 0.0,
+  "changed_routing_windows_over_eight_percent": 0
+}

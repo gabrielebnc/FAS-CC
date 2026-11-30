@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "phase": "complete",
+  "pid": 88167,
+  "settings": "/Users/gbianchi/uni/adapsw/sac/SAC_SETTINGS_cc2_negative_200.json",
+  "output": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative",
+  "elapsed_seconds": 22496.438751874957,
+  "checkpoint": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative/checkpoint-000200",
+  "submission": "/Users/gbianchi/uni/adapsw/sac/experiments/sac-200-cc2-negative-submission",
+  "export_parity": {
+    "model_id": "6ea549bd907d828098ca916ab77a9e06d5e0f7fc84db6d8daa6a4b81ad5aaef8",
+    "states_checked": 1002,
+    "max_action_error": 1.2479843480850406e-07,
+    "rounded_rerouting_mismatches": 0,
+    "gradient_updates": 672
+  }
+}
