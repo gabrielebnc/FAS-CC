@@ -1,4 +1,4 @@
-"""Deploy the frozen SAC-500t-360-2000_5 policy using CrowdNav's standard HTTP monitor."""
+"""Deploy the frozen SAC-500t-360 actor using CrowdNav's standard HTTP monitor."""
 
 from collections import deque
 from dataclasses import dataclass, fields
@@ -10,7 +10,7 @@ import requests
 from UPISAS.strategy import Strategy
 
 
-DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "sac_500t_360_2000_5.json"
+DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "sac_500t_360.json"
 KNOBS = (
     "route_random_sigma", "exploration_percentage", "max_speed_and_length_factor",
     "average_edge_duration_factor", "freshness_update_factor", "freshness_cut_off_value",
@@ -80,7 +80,7 @@ class FrozenActor:
         end = s.reroute_min if reroute < 0 else s.reroute_max
         interval = s.reroute_midpoint * (end / s.reroute_midpoint) ** abs(reroute)
         return dict(exploration_percentage=s.exploration_max * ((exploration + 1) / 2),
-                    re_route_every_ticks=round(interval))
+                    re_route_every_ticks=round(interval), freshness_cut_off_value=s.fixed_freshness_cutoff)
 
 
 @dataclass(frozen=True)
@@ -138,10 +138,6 @@ class CC2Strategy(Strategy):
         super().__init__(exemplar)
         self.actor = FrozenActor(checkpoint or DEFAULT_CHECKPOINT)
         self.settings = self.actor.settings
-        self.fixed_settings = {
-            "freshness_cut_off_value": self.settings.fixed_freshness_cutoff,
-            "average_edge_duration_factor": 0.5,
-        }
         self.final_step = final_step
         self.latest = None
         self.snapshots = deque()
@@ -212,10 +208,11 @@ class CC2Strategy(Strategy):
                 self.started = True
             return False
         if self.expected is None:
-            if (not self.started or not settings_match(config, self.fixed_settings)
+            if (not self.started or config["freshness_cut_off_value"] != s.fixed_freshness_cutoff
                     or config["exploration_percentage"] > s.exploration_max
                     or not s.reroute_min <= config["re_route_every_ticks"] <= s.reroute_max):
-                self._queue(dict(exploration_percentage=0.0, re_route_every_ticks=s.reroute_min))
+                self._queue(dict(exploration_percentage=0.0, re_route_every_ticks=s.reroute_min,
+                                 freshness_cut_off_value=s.fixed_freshness_cutoff))
             else:
                 self.expected = config
             return False
@@ -243,7 +240,6 @@ class CC2Strategy(Strategy):
         self.knowledge.analysis_data.clear()
 
     def _queue(self, settings):
-        settings = dict(settings, **self.fixed_settings)
         config = self.knowledge.monitored_data["configs"][-1]
         self.expected = dict(config, **settings)
         self.knowledge.plan_data = self.expected
