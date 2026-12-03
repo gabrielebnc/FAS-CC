@@ -34,6 +34,14 @@ class CrowdNav:
 
         return data
 
+    def apply(self, configuration):
+        """Submit a complete plan through CrowdNav's standard command endpoint."""
+        response = requests.put(f"{self.base_endpoint}/execute/", json=configuration, timeout=5)
+        response.raise_for_status()
+        result = response.json()
+        if not isinstance(result, dict) or result.get("status") != "success":
+            raise RuntimeError(f"CrowdNav rejected the command: {result}")
+
     def start_run(self, timeout=120, max_start_step=1000):
         """Wait for a fresh and progressing simulation."""
         deadline = time.monotonic() + timeout

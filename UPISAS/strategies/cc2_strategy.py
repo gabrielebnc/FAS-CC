@@ -1,9 +1,7 @@
-"""Frozen SAC deployment through the original CrowdNav UPISAS interface.
+"""Frozen SAC controller for the stock CrowdNav monitoring and execution API."""
+from __future__ import annotations
 
-Derived from the archived scenario SAC deployment. Training and individual-trip
-collection are deliberately outside this module.
-"""
-
+from collections import deque
 from dataclasses import dataclass
 import json
 import math
@@ -21,7 +19,7 @@ KNOBS = (
 CONTROLLED = ("exploration_percentage", "re_route_every_ticks")
 FEATURES = ("overhead", "completion_rate", "population", "population_trend",
             "exploration", "rerouting")
-DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "sac_cc2.json"
+DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "sac_500t_360.json"
 
 
 def finite_number(value):
@@ -52,16 +50,24 @@ class Settings:
     overhead_statistic: str = "mean"
     reward_mode: str = "relative_improvement"
     fixed_freshness_cutoff: int | None = None
+    initial_settlement_ticks: int | None = None
+    application_reserve_ticks: int = 600
+    reactive_interval_ticks: int | None = None
     # Optional explicit state/reward split in a future checkpoint export.
     observation_statistic: str | None = None
     reward_statistic: str | None = None
 
     def __post_init__(self):
-        for key in ("settlement_ticks", "window_ticks", "population_scale", "trend_ticks",
+        for key in ("window_ticks", "population_scale", "trend_ticks",
                     "retry_ticks", "max_attempts", "reroute_min", "reroute_max"):
             value = getattr(self, key)
             if type(value) is not int or value <= 0:
                 raise ValueError(f"{key} must be a positive integer")
+        if type(self.settlement_ticks) is not int or self.settlement_ticks < 0:
+            raise ValueError("Invalid settlement_ticks")
+        if self.reactive_interval_ticks is not None and (
+                type(self.reactive_interval_ticks) is not int or self.reactive_interval_ticks < 1):
+            raise ValueError("Invalid reactive decision interval")
         if type(self.warmup_ticks) is not int or self.warmup_ticks < 0:
             raise ValueError("Invalid warmup_ticks")
         for key in ("overhead_scale", "rate_scale", "rate_floor", "exploration_max"):
@@ -84,13 +90,16 @@ class Settings:
                           self.reward_statistic):
             if statistic is not None and statistic not in ("mean", "median"):
                 raise ValueError("Unsupported overhead statistic")
-        if (self.observation_statistic or self.overhead_statistic) != "mean":
+        if not self.reactive_interval_ticks and (self.observation_statistic or self.overhead_statistic) != "mean":
             raise ValueError("Checkpoint requires median observations; the original CrowdNav API "
                              "only exposes aggregate means. Export a model trained with mean observations.")
 
 
 def feature_names(settings):
-    return FEATURES + (("overhead_trend",) if settings.include_overhead_trend else ())
+    names = FEATURES + (("overhead_trend",) if settings.include_overhead_trend else ())
+    if settings.reactive_interval_ticks:
+        names += ("exploration_lag1", "rerouting_lag1", "exploration_lag2", "rerouting_lag2")
+    return names
 
 
 def action_configuration(action, current, settings):
@@ -149,8 +158,37 @@ def measurement(start, end):
                 population_slope=(end.population - start.population) / ticks)
 
 
+def estimated_median(boundaries):
+    """Use each interval's mean once per completion since the previous snapshot."""
+    batches = []
+    count = 0
+    previous = boundaries[0]
+    for current in boundaries:
+        trips = current.trips - previous.trips
+        if trips:
+            total = current.overhead_sum - previous.overhead_sum
+            if trips < 0 or total < -1e-7:
+                raise ValueError("Trip counters decreased in the observation window")
+            batches.append((max(0.0, total) / trips, trips))
+            count += trips
+        previous = current
+    if not count:
+        return None
+    # The two central ranks coincide for an odd number of trips.
+    lower = upper = None
+    seen = 0
+    for value, trips in sorted(batches):
+        seen += trips
+        if lower is None and seen > (count - 1) // 2:
+            lower = value
+        if seen > count // 2:
+            upper = value
+            break
+    return (lower + upper) / 2
+
+
 def observation(window, config, settings, previous_window=None):
-    """Exact exported state feature order and normalization, using mean overhead."""
+    """Exact exported state feature order and normalization."""
     overhead = window["overhead"] if window["overhead"] is not None else 30.0
     state = [overhead / settings.overhead_scale,
              window["completion_rate"] / settings.rate_scale,
@@ -227,6 +265,9 @@ class CC2Strategy(Strategy):
         self.attempts = 0
         self.initialized = False
         self.retry_after = 0
+        self.boundaries = deque()
+        self.previous_settings = deque(maxlen=2)
+        self.next_decision = 2 * (self.settings.reactive_interval_ticks or 0)
         self.log(f"Loaded SAC model {self.actor.model_id}")
 
     @staticmethod
@@ -251,11 +292,11 @@ class CC2Strategy(Strategy):
                      or self.config["freshness_cut_off_value"] == s.fixed_freshness_cutoff))
 
     def _initial_configuration(self):
-        # Scenario checkpoints start from 0% exploration and 60-tick rerouting.
+        # The periodic actor starts at its minimum rerouting interval.
         desired = dict(self.config)
         desired[CONTROLLED[0]] = 0.0
-        desired[CONTROLLED[1]] = max(self.settings.reroute_min,
-                                      min(self.settings.reroute_max, 60))
+        desired[CONTROLLED[1]] = (self.settings.reroute_min if self.settings.reactive_interval_ticks
+                                  else max(self.settings.reroute_min, min(self.settings.reroute_max, 60)))
         if self.settings.fixed_freshness_cutoff is not None:
             desired["freshness_cut_off_value"] = self.settings.fixed_freshness_cutoff
         return desired
@@ -282,7 +323,10 @@ class CC2Strategy(Strategy):
     def _confirm(self):
         self.log(f"Configuration confirmed at step {self.latest.step}: {self.pending}")
         self.pending = None
-        self._settle(initial=not self.initialized)
+        if self.settings.reactive_interval_ticks:
+            self.phase = "periodic"
+        else:
+            self._settle(initial=not self.initialized)
         self.initialized = True
 
     def _recover(self, reason):
@@ -293,7 +337,36 @@ class CC2Strategy(Strategy):
         self.start = self.window = self.state = None
         self.knowledge.plan_data = {}
         self.phase = "acquire"
+        self.boundaries.clear()
+        self.previous_settings.clear()
+        self.next_decision = 2 * (self.settings.reactive_interval_ticks or 0)
         self.retry_after = self.latest.step + self.settings.retry_ticks
+
+    def _periodic_decision(self, current, config):
+        if current.step < self.next_decision or current.step >= self.final_step:
+            return False
+        start = self.boundaries[0]
+        if current.step - start.step < self.settings.window_ticks:
+            return False
+        try:
+            window = measurement(start, current)
+            window["overhead"] = estimated_median(self.boundaries)
+            state = observation(window, config, self.settings, self.window)
+        except (RuntimeError, ValueError) as exc:
+            self._recover(str(exc))
+            return False
+        pair = state[4:6]
+        if not self.previous_settings:
+            self.previous_settings.extend((pair, pair))
+        for earlier in reversed(self.previous_settings):
+            state.extend(earlier)
+        self.previous_settings.append(pair)
+        interval = self.settings.reactive_interval_ticks
+        self.next_decision = (current.step // interval + 1) * interval
+        self.window, self.state = window, state
+        self.knowledge.analysis_data = dict(window=window, state=state)
+        self.phase = "ready"
+        return True
 
     def analyze(self):
         data = self.knowledge.monitored_data
@@ -308,12 +381,19 @@ class CC2Strategy(Strategy):
             return False
         self.latest, self.config = current, config
         s = self.settings
+        if s.reactive_interval_ticks:
+            self.boundaries.append(current)
+            while len(self.boundaries) > 1 and self.boundaries[1].step <= current.step - s.window_ticks:
+                self.boundaries.popleft()
 
         if self.phase == "acquire":
             if current.step < self.retry_after:
                 return False
             if not self.initialized or not self._in_bounds():
                 self._queue(self._initial_configuration())
+            elif s.reactive_interval_ticks:
+                self.expected = dict(config)
+                self.phase = "periodic"
             else:
                 self._settle()
             return False
@@ -329,6 +409,8 @@ class CC2Strategy(Strategy):
             self._recover("routing configuration changed outside the pending command")
             return False
 
+        if self.phase == "periodic":
+            return self._periodic_decision(current, config)
         if self.phase == "settle" and current.step >= self.deadline:
             self.start = current
             self.deadline = current.step + s.window_ticks
@@ -374,19 +456,14 @@ class CC2Strategy(Strategy):
             self._recover("configuration not confirmed after maximum attempts")
             return False
         # Rebuild from the most recent monitored configuration on every retry.
-        payload = {key: self.config[key] for key in KNOBS}
+        payload = dict(self.knowledge.monitored_data["configs"][-1])
         payload.update(self.pending)
         self.expected = dict(payload)
         self.knowledge.plan_data = dict(payload)
         self.attempts += 1
         self.last_attempt_step = step
         try:
-            response = requests.put(f"{self.exemplar.base_endpoint}/{endpoint_suffix}/",
-                                    json=payload, timeout=5)
-            response.raise_for_status()
-            result = response.json()
-            if not isinstance(result, dict) or result.get("status") != "success":
-                raise RuntimeError(f"CrowdNav rejected command: {result}")
+            self.exemplar.apply(payload)
         except (requests.RequestException, RuntimeError, ValueError) as exc:
             self.log(f"Command attempt {self.attempts} failed: {exc}")
             return False

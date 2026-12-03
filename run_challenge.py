@@ -17,7 +17,7 @@ from UPISAS.exemplars.crowdnav import CrowdNav
 
 ENDPOINT = os.environ.get("CROWDNAV_ENDPOINT", "http://localhost:8080")
 RUN_STEPS = 10_000
-POLL_INTERVAL = 0.25
+POLL_INTERVAL = 0.05
 STALL_TIMEOUT = 120
 LOG_EVERY_TICKS = 200
 STRATEGIES = ("cc2", "baseline")
@@ -35,12 +35,11 @@ def restart_crowdnav():
 
 def make_strategy(args, exemplar):
     if args.strategy == "cc2":
-        # Lazy import lets us test the baseline before CC2Strategy is ready.
         from UPISAS.strategies.cc2_strategy import CC2Strategy
 
         if args.checkpoint is not None:
-            return CC2Strategy(exemplar, checkpoint=args.checkpoint)
-        return CC2Strategy(exemplar)
+            return CC2Strategy(exemplar, checkpoint=args.checkpoint, final_step=args.steps)
+        return CC2Strategy(exemplar, final_step=args.steps)
 
     from UPISAS.strategies.cc2_baseline import CC2Baseline
 
@@ -73,14 +72,7 @@ def make_strategy(args, exemplar):
             for key in ("re_route_every_ticks", "freshness_cut_off_value"):
                 payload[key] = self.knowledge.plan_data[key]
 
-            response = requests.put(
-                f"{self.exemplar.base_endpoint}/execute/",
-                json=payload, timeout=5,
-            )
-            response.raise_for_status()
-            result = response.json()
-            if not isinstance(result, dict) or result.get("status") != "success":
-                raise RuntimeError(f"CrowdNav rejected baseline command: {result}")
+            self.exemplar.apply(payload)
 
             self.command_pending = False
             return True
