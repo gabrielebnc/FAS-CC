@@ -2,12 +2,17 @@
 
 ## Description of the model
 
-**SAC-500t-360** is a Soft Actor-Critic policy trained on 360 decision windows. It makes a decision every 500 simulation ticks, starting at tick 1,000. The actor outputs two routing parameters.
+**SAC-500t-360-2000_5** is a Soft Actor-Critic policy trained on 360 decision windows. It makes a decision every 500 simulation ticks, starting at tick 1,000. The actor outputs two routing parameters.
 
 - `exploration_percentage` from 0% to 10% of vehicles.
 - `re_route_every_ticks` from 10 to 150 ticks, rounded to the nearest integer.
 
-The controller starts at 0% exploration and reroutes every 10 ticks. It sets the freshness cutoff to 1,000 ticks and sends all nine knobs, copying the scenario's current car target and other settings from CrowdNav.
+The controller starts at 0% exploration and reroutes every 10 ticks. Local tuning led to two fixed routing settings that the controller applies from startup.
+
+- `freshness_cut_off_value = 2000` keeps measured travel times eligible for use for up to 2,000 ticks.
+- `average_edge_duration_factor = 0.5` sets the weight of measured edge travel times in the routing cost.
+
+Each command sends all nine knobs, copying the scenario's car target and unrelated settings from CrowdNav.
 
 Deployment loads the frozen actor from the JSON checkpoint and runs deterministic inference in Python. The critic, reward calculation, and training libraries are used only during training. The strategy needs only the dependencies already installed with UPISAS.
 
@@ -27,7 +32,7 @@ Place the submission files in the existing course UPISAS checkout with CrowdNav 
 UPISAS/
 ├── run_challenge.py
 ├── models/
-│   └── sac_500t_360.json
+│   └── sac_500t_360_2000_5.json
 └── UPISAS/
     ├── exemplars/
     │   └── crowdnav.py

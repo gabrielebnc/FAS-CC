@@ -35,7 +35,7 @@
     "include_overhead_trend": true,
     "overhead_statistic": "median",
     "reward_mode": "negative_normalized_overhead",
-    "fixed_freshness_cutoff": 1000,
+    "fixed_freshness_cutoff": 2000,
     "initial_settlement_ticks": 0,
     "application_reserve_ticks": 0,
     "reactive_interval_ticks": 500
