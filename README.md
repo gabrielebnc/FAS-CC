@@ -2,33 +2,31 @@
 
 ## Strategy overview
 
-Our solution uses a trained Soft Actor-Critic (SAC) policy, **SAC-500t-360**, to reduce trip overhead while maintaining throughput under changing traffic conditions.
+The adaptation strategy uses a trained Soft Actor-Critic (SAC) policy, **SAC-500t-360**, to reduce trip overhead while maintaining throughput under changing traffic conditions.
 
-The strategy adapts two routing parameters:
-
-| Parameter | Range | Initial value |
+| Routing parameter | Range | Initial value |
 | --- | --- | --- |
 | `exploration_percentage` | 0–10% | 0% |
 | `re_route_every_ticks` | 10–150 ticks | 10 ticks |
 
-The freshness cutoff is fixed at 1,000 ticks. All nine knobs are sent with each update, preserving the current values of the remaining parameters, including `total_car_counter`.
+The freshness cutoff is fixed at 1,000 ticks. Each configuration update includes all nine knobs and preserves the remaining parameters, including `total_car_counter`.
 
-## How the strategy works
+## Adaptation process
 
-The SAC policy is integrated into the UPISAS MAPE-K loop:
+The strategy follows the UPISAS MAPE-K loop:
 
-- **Monitor:** Collect traffic statistics and current configurations through the CrowdNav exemplar every 0.05 seconds (polling interval).
-- **Analyze:** Build an 11-feature observation from approximately 600 ticks of monitoring data: estimated median trip overhead and its trend, completion rate, active population and its trend, and the current and previous two routing parameter pairs.
-- **Plan:** Use the trained actor to select the exploration percentage and rerouting interval.
-- **Execute:** Apply the selected settings through the CrowdNav exemplar.
+- **Monitor:** Retrieve traffic statistics and current configurations with a polling interval of 0.05 seconds.
+- **Analyze:** Construct an 11-feature observation using approximately 600 ticks of monitoring data. The features include estimated median trip overhead, completion rate, active population, overhead and population trends, and the current and previous two routing parameter pairs.
+- **Plan:** Use the trained SAC actor to select the routing parameters.
+- **Execute:** Apply the configuration through the CrowdNav exemplar.
 
-The initial configuration is applied at startup. SAC decisions begin at tick 1,000 and are scheduled every 500 ticks thereafter, provided sufficient monitoring data is available. The median is estimated from trip counts and cumulative overhead averages because the standard monitoring interface does not expose individual trip overheads.
+The initial configuration is applied at startup. SAC decisions are scheduled every 500 ticks, starting at tick 1,000, provided sufficient monitoring data is available. Median trip overhead is estimated from cumulative overhead averages and completed-trip counts.
 
 ### Training
 
-The policy was trained on 360 decision windows. Its reward penalizes normalized mean trip overhead and low throughput. To account for delayed routing effects, training combines up to three consecutive rewards with weights of 1, 0.95 and 0.9025. During deployment, the actor uses the saved weights for deterministic inference without further training.
+The policy was trained on 360 decision windows. The reward penalizes normalized mean trip overhead and low throughput. Up to three consecutive rewards are combined with weights of 1, 0.95 and 0.9025 to account for delayed routing effects. Deployment uses the saved actor weights for deterministic inference without further training.
 
-## How to run
+## Execution
 
 Place the release files in the existing course UPISAS checkout:
 
@@ -45,23 +43,23 @@ UPISAS/
         └── cc2_baseline.py
 ```
 
-Start CrowdNav with a fresh simulation before executing the strategy. For local testing, if the CrowdNav container is already running, restart it with:
+A fresh CrowdNav simulation must be available before execution. For local testing, an existing CrowdNav container can be restarted with:
 
 ```sh
 docker restart crowdnav
 ```
 
-From the UPISAS checkout root, run:
+Run the following command from the UPISAS checkout root:
 
 ```sh
 python run_challenge.py
 ```
 
-**No command-line arguments are required.** The default strategy is `CC2Strategy`, using `models/sac_500t_360.json` and the endpoint `http://localhost:8080`. The endpoint can optionally be changed through the `CROWDNAV_ENDPOINT` environment variable.
+No command-line arguments are required. The default strategy is `CC2Strategy`, using `models/sac_500t_360.json`. The default endpoint is `http://localhost:8080` and can be changed through the `CROWDNAV_ENDPOINT` environment variable.
 
-The runner waits for a fresh, progressing simulation and stops at the first observed tick at or beyond 10,000. It does not start or restart CrowdNav itself and executes one run per invocation. When the grading environment manages the simulator, no manual restart is needed.
+The runner executes one simulation run and stops at the first observed tick at or beyond 10,000. It does not start or restart the simulator. No manual restart is required when the grading environment manages CrowdNav.
 
-To run the official baseline instead, use a separate fresh simulation:
+The official baseline can be executed on a separate fresh simulation with:
 
 ```sh
 python run_challenge.py --strategy baseline
@@ -71,13 +69,13 @@ No additional machine-learning libraries or modifications to the standard CrowdN
 
 ## Local evaluation
 
-We compared SAC with the official baseline and a fixed strategy using SAC's initial configuration. The alternative scenario changes the timing and location of road disruptions and includes both population increases and decreases. The same trained model was used in both scenarios.
+The SAC policy was evaluated against the official baseline and a fixed strategy using the initial SAC configuration. The alternative scenario introduces different road disruptions, event timings and population changes. Both scenarios use the same trained policy.
 
 | Scenario | Runs per strategy | Baseline median | Fixed median | SAC median | Reduction vs. baseline |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Original test scenario | 5 | 2.3667 | 2.1204 | 2.1410 | 9.54% |
 | Alternative scenario | 3 | 2.2670 | 2.0566 | 2.0397 | 10.03% |
 
-Results are averages of exact per-run trip overhead medians. Shorter decision intervals and faster polling did not improve the average median, so we retained the original deployment settings.
+The results represent averages of exact per-run trip overhead medians. Shorter decision intervals and faster polling did not improve the average median, so the original deployment settings were retained.
 
-These are local experiments with unpaired random seeds, not official grading results. Individual trip overheads were collected through local simulator-side CSV logging, which is not required by the submitted strategy. Runs include trips through the first observed tick at or beyond 10,000. SAC consistently outperformed the baseline in these experiments, but its advantage over the fixed strategy remains inconclusive.
+The local experiments used unpaired random seeds and simulator-side CSV logging to collect individual trip overheads through the first observed tick at or beyond 10,000. The submitted strategy does not depend on this logging. The results are not official grading results, and the advantage over the fixed strategy remains inconclusive.
