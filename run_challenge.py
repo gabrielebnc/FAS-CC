@@ -20,7 +20,9 @@ STALL_TIMEOUT = 120
 class BaselineAdapter(CC2Baseline):
     """Run the course policy with the same HTTP timeouts as the SAC strategy."""
 
-    command_pending = False
+    def __init__(self, exemplar):
+        super().__init__(exemplar)
+        self.command_pending = False
 
     def monitor(self, **kwargs):
         snapshot = self.exemplar.snapshot()
@@ -32,6 +34,7 @@ class BaselineAdapter(CC2Baseline):
 
     def plan(self):
         self.command_pending = super().plan()
+        return self.command_pending
 
     def execute(self):
         if self.command_pending:
@@ -77,7 +80,9 @@ def run(strategy):
             print(f"Monitoring/adaptation failed; retrying: {exc}", flush=True)
 
         if time.monotonic() - last_progress > STALL_TIMEOUT:
-            raise TimeoutError("CrowdNav monitoring made no progress for 120 seconds")
+            raise TimeoutError(
+                f"CrowdNav monitoring made no progress for {STALL_TIMEOUT} seconds"
+            )
         time.sleep(POLL_INTERVAL)
 
 
