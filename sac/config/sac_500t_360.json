@@ -1,0 +1,159 @@
+{
+  "environment": {
+    "reactive_interval_ticks": 500,
+    "window_ticks": 600,
+    "overhead_scale": 2.313854565302731,
+    "rate_scale": 0.3096153846153846,
+    "rate_floor": 0.2723333333333333,
+    "population_scale": 750,
+    "trend_ticks": 600,
+    "exploration_max": 0.1,
+    "reroute_min": 10,
+    "reroute_midpoint": 60,
+    "reroute_max": 150,
+    "fixed_freshness_cutoff": 1000,
+    "throughput_weight": 1.0,
+    "retry_ticks": 200,
+    "max_attempts": 3,
+    "version": "cc2-periodic-mean-3step-v1",
+    "calibration": "median scale from scenario training seeds 501-550; prior rate calibration retained"
+  },
+  "learner": {
+    "learning_rate": 0.0003,
+    "buffer_size": 50000,
+    "learning_starts": 32,
+    "batch_size": 32,
+    "gamma": 0.95,
+    "tau": 0.005,
+    "train_freq": 1,
+    "gradient_steps": 4,
+    "ent_coef": "auto_0.1",
+    "target_entropy": -2.0,
+    "target_update_interval": 1,
+    "use_sde": false,
+    "optimize_memory_usage": false,
+    "device": "cpu",
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          32,
+          32
+        ],
+        "qf": [
+          64,
+          64
+        ]
+      },
+      "n_critics": 2,
+      "share_features_extractor": false,
+      "optimizer_kwargs": {
+        "eps": 1e-08,
+        "weight_decay": 0,
+        "betas": [
+          0.9,
+          0.999
+        ]
+      }
+    },
+    "replay_buffer_kwargs": {
+      "handle_timeout_termination": true
+    },
+    "n_steps": 3
+  },
+  "initial_configuration": {
+    "route_random_sigma": 0.2,
+    "exploration_percentage": 0.0,
+    "max_speed_and_length_factor": 1,
+    "average_edge_duration_factor": 1,
+    "freshness_update_factor": 10,
+    "freshness_cut_off_value": 1000,
+    "re_route_every_ticks": 10,
+    "total_car_counter": 750,
+    "edge_average_influence": 140
+  },
+  "training": {
+    "transitions": 540,
+    "max_episode_ticks": 10000,
+    "first_simulator_seed": 1901,
+    "learner_seed": 0,
+    "warmup_configurations": [
+      {
+        "exploration_percentage": 0.0,
+        "re_route_every_ticks": 10
+      },
+      {
+        "exploration_percentage": 0.0,
+        "re_route_every_ticks": 30
+      },
+      {
+        "exploration_percentage": 0.0,
+        "re_route_every_ticks": 60
+      },
+      {
+        "exploration_percentage": 0.0,
+        "re_route_every_ticks": 150
+      },
+      {
+        "exploration_percentage": 0.01,
+        "re_route_every_ticks": 10
+      },
+      {
+        "exploration_percentage": 0.01,
+        "re_route_every_ticks": 30
+      },
+      {
+        "exploration_percentage": 0.01,
+        "re_route_every_ticks": 60
+      },
+      {
+        "exploration_percentage": 0.01,
+        "re_route_every_ticks": 150
+      },
+      {
+        "exploration_percentage": 0.05,
+        "re_route_every_ticks": 10
+      },
+      {
+        "exploration_percentage": 0.05,
+        "re_route_every_ticks": 30
+      },
+      {
+        "exploration_percentage": 0.05,
+        "re_route_every_ticks": 60
+      },
+      {
+        "exploration_percentage": 0.05,
+        "re_route_every_ticks": 150
+      },
+      {
+        "exploration_percentage": 0.1,
+        "re_route_every_ticks": 10
+      },
+      {
+        "exploration_percentage": 0.1,
+        "re_route_every_ticks": 30
+      },
+      {
+        "exploration_percentage": 0.1,
+        "re_route_every_ticks": 60
+      },
+      {
+        "exploration_percentage": 0.1,
+        "re_route_every_ticks": 150
+      }
+    ],
+    "checkpoint_windows": [
+      180,
+      360,
+      540
+    ],
+    "stop_starting_episodes_after_minutes": 160
+  },
+  "scenario": {
+    "enabled": true,
+    "mode": "cc2"
+  },
+  "runtime": {
+    "hard_limit_minutes": 175
+  }
+}
