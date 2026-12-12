@@ -1,6 +1,7 @@
 """Access to a running CrowdNav stack. The caller owns the simulator's lifecycle."""
 
 import json
+from pathlib import Path
 
 import requests
 
@@ -14,6 +15,8 @@ class CrowdNavClient:
         self.trip_log = trip_log
         self.session = requests.Session()
         self._overheads, self._offset = [], 0
+        self.route_log = Path(trip_log).with_name("routes.jsonl")
+        self._routes, self._route_offset = {}, 0
 
     def snapshot(self):
         response = self.session.get(f"{self.base_endpoint}/monitor/", timeout=5)
@@ -53,6 +56,26 @@ class CrowdNavClient:
         if len(self._overheads) < end_count:
             raise RuntimeError(f"Trip log holds {len(self._overheads)} trips; monitoring reports {end_count}")
         return self._overheads[start_count:end_count]
+
+    def route_window(self, start_step, end_step):
+        """Routes computed in ticks (start_step, end_step] and the mean driving-car count over them.
+
+        Training only: the worker logs the router's calls, which the HTTP API does not expose."""
+        try:
+            with open(self.route_log, "rb") as stream:
+                stream.seek(self._route_offset)
+                data = stream.read()
+        except FileNotFoundError:
+            data = b""
+        complete = data[:data.rfind(b"\n") + 1]
+        for line in complete.splitlines():
+            row = json.loads(line)
+            self._routes[row["step"]] = (row["routes"], row["cars"])
+        self._route_offset += len(complete)
+        if start_step not in self._routes or end_step not in self._routes:
+            raise RuntimeError(f"Route log lacks step {start_step} or {end_step}")
+        cars = [self._routes[step][1] for step in range(start_step + 1, end_step + 1) if step in self._routes]
+        return self._routes[end_step][0] - self._routes[start_step][0], sum(cars) / len(cars)
 
     def close(self):
         self.session.close()
