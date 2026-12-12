@@ -1,4 +1,4 @@
-"""Run one CC2 strategy against a fresh CrowdNav simulation."""
+"""Run one CC3 strategy against a fresh CrowdNav simulation."""
 
 import argparse
 import math
@@ -8,8 +8,7 @@ import time
 import requests
 
 from UPISAS.exemplars.crowdnav import CrowdNav
-from UPISAS.strategies.cc2_baseline import CC2Baseline
-from UPISAS.strategies.cc2_strategy import CC2Strategy
+from UPISAS.strategies.cc3_strategy import CC3Strategy
 
 
 FINAL_STEP = 10_000
@@ -17,33 +16,39 @@ POLL_INTERVAL = 0.05
 STALL_TIMEOUT = 120
 
 
-class BaselineAdapter(CC2Baseline):
-    """Run the course policy with the same HTTP timeouts as the SAC strategy."""
+def baseline_adapter():
+    """The course baseline, imported only on request: the course checkout need not contain it."""
+    from UPISAS.strategies.cc3_baseline import CC3Baseline
 
-    def __init__(self, exemplar):
-        super().__init__(exemplar)
-        self.command_pending = False
+    class BaselineAdapter(CC3Baseline):
+        """Run the course baseline with the same HTTP timeouts as the SAC strategy."""
 
-    def monitor(self, **kwargs):
-        snapshot = self.exemplar.snapshot()
-        for key in ("car_stats", "configs"):
-            self.knowledge.monitored_data[key] = [snapshot[key]]
-
-    def analyze(self):
-        return not self.command_pending and super().analyze()
-
-    def plan(self):
-        self.command_pending = super().plan()
-        return self.command_pending
-
-    def execute(self):
-        if self.command_pending:
-            # Retry with the latest settings, including the scenario's car target.
-            payload = dict(self.knowledge.monitored_data["configs"][-1])
-            for key in ("re_route_every_ticks", "freshness_cut_off_value"):
-                payload[key] = self.knowledge.plan_data[key]
-            self.exemplar.apply(payload)
+        def __init__(self, exemplar):
+            super().__init__(exemplar)
             self.command_pending = False
+
+        def monitor(self, **kwargs):
+            snapshot = self.exemplar.snapshot()
+            for key in ("car_stats", "configs"):
+                self.knowledge.monitored_data[key] = [snapshot[key]]
+
+        def analyze(self):
+            return not self.command_pending and super().analyze()
+
+        def plan(self):
+            self.command_pending = super().plan()
+            return self.command_pending
+
+        def execute(self):
+            if self.command_pending:
+                # Retry with the latest settings, including the scenario's car target.
+                payload = dict(self.knowledge.monitored_data["configs"][-1])
+                for key in ("re_route_every_ticks", "freshness_cut_off_value"):
+                    payload[key] = self.knowledge.plan_data[key]
+                self.exemplar.apply(payload)
+                self.command_pending = False
+
+    return BaselineAdapter
 
 
 def run(strategy):
@@ -88,15 +93,15 @@ def run(strategy):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--strategy", choices=("cc2", "baseline"), default="cc2",
-                        help="Strategy to run (default: cc2).")
+    parser.add_argument("--strategy", choices=("cc3", "baseline"), default="cc3",
+                        help="Strategy to run (default: cc3).")
     args = parser.parse_args(argv)
 
     try:
         exemplar = CrowdNav(os.environ.get("CROWDNAV_ENDPOINT", "http://localhost:8080"))
-        strategy_class = CC2Strategy if args.strategy == "cc2" else BaselineAdapter
+        strategy_class = CC3Strategy if args.strategy == "cc3" else baseline_adapter()
         return run(strategy_class(exemplar))
-    except (OSError, RuntimeError, ValueError, KeyError) as exc:
+    except (OSError, ImportError, RuntimeError, ValueError, KeyError) as exc:
         print(f"Run stopped: {exc}", flush=True)
         return 1
     except KeyboardInterrupt:
