@@ -1,11 +1,8 @@
-"""The CC3 measurement contract: settings, window measurement, state, action, reward, decision controller,
-frozen actor.
+"""CC3 fast-adaptation training controller.
 
-The actor sets `re_route_every_ticks` every 500 ticks; the freshness cut-off and `route_random_sigma` stay at
-fixed values sent with every command. The state uses only what the monitor exposes. The reward uses what
-only training can see: the exact median of the window's trip overheads (the graded statistic) and the
-router's exact call count. The deployed strategy (UPISAS/strategies/cc3_strategy.py) implements the same
-state and action mapping without this module.
+The actor uses only standard monitoring data. Decisions are periodic, observations
+use rolling windows, and each reward covers the interval between consecutive
+observed decision boundaries. Exact trip medians and router counts are training-only.
 """
 
 from collections import deque
@@ -22,45 +19,75 @@ KNOBS = (
     "average_edge_duration_factor", "freshness_update_factor", "freshness_cut_off_value",
     "re_route_every_ticks", "total_car_counter", "edge_average_influence",
 )
-FEATURES = ("overhead", "overhead_ratio", "population", "population_change", "reroute")
-DECIDED = ("re_route_every_ticks", "freshness_cut_off_value", "route_random_sigma")  # set by every command
+FEATURES = (
+    "overhead", "overhead_ratio", "completion_rate", "completion_rate_ratio",
+    "population", "population_change", "reroute",
+)
+DECIDED = ("re_route_every_ticks", "freshness_cut_off_value", "route_random_sigma")
 
 
 @dataclass(frozen=True)
 class Settings:
     decision_ticks: int
-    overhead_scale: float       # window mean overhead that maps to a state value of 1
+    observation_ticks: int
+    reference_ticks: int
+    overhead_scale: float
+    completion_rate_scale: float
     population_scale: int
-    history_windows: int        # earlier windows the overhead ratio compares against
     reroute_min: int
     reroute_max: int
-    start_reroute: int          # every run starts here
-    cutoff: int                 # fixed freshness_cut_off_value
-    route_random_sigma: float   # fixed; 0 removes the router's random noise on free-flow edge costs
-    median_reference: float     # reward: window median overhead / this
-    route_rate_budget: float    # reward: routes per car-tick allowed before the penalty starts
-    route_penalty: float        # reward: weight on the relative excess over the route budget
-    reward_offset: float        # centres the reward near zero
-    reward_scale: float         # window-to-window differences are small; scaling lets SAC resolve them
+    start_reroute: int
+    cutoff: int
+    route_random_sigma: float
+    median_reference: float
+    route_rate_budget: float
+    route_penalty: float
+    reward_offset: float
+    reward_scale: float
     retry_ticks: int
     max_attempts: int
 
     def __post_init__(self):
-        if not 0 < self.reroute_min < self.start_reroute < self.reroute_max:
+        for name in ("decision_ticks", "observation_ticks", "reference_ticks",
+                     "population_scale", "reroute_min", "reroute_max", "start_reroute",
+                     "cutoff", "retry_ticks", "max_attempts"):
+            value = getattr(self, name)
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
+        if self.observation_ticks < self.decision_ticks:
+            raise ValueError("Observation window must cover at least one decision interval")
+        if self.observation_ticks % self.decision_ticks:
+            raise ValueError("observation_ticks must be a multiple of decision_ticks")
+        if not self.reroute_min < self.start_reroute < self.reroute_max:
             raise ValueError("start_reroute must lie strictly inside the action bounds")
+        for name in ("overhead_scale", "completion_rate_scale", "median_reference",
+                     "route_rate_budget", "reward_scale"):
+            value = getattr(self, name)
+            if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be positive and finite")
+        for name in ("route_penalty", "route_random_sigma"):
+            value = getattr(self, name)
+            if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be nonnegative and finite")
+        if not math.isfinite(self.reward_offset):
+            raise ValueError("reward_offset must be finite")
 
     @classmethod
     def from_dict(cls, data):
         return cls(**data)
 
 
+def clip_unit(value):
+    return max(-1.0, min(1.0, value))
+
+
 def log_scale(value, low, high):
     """Map [low, high] log-uniformly to [-1, 1], clipped."""
-    return max(-1.0, min(1.0, 2 * math.log(value / low) / math.log(high / low) - 1))
+    return clip_unit(2 * math.log(max(value, low) / low) / math.log(high / low) - 1)
 
 
 def action_configuration(action, current, settings):
-    """The configuration for a SAC action in [-1, 1]: the interval on a log scale, the fixed cut-off and sigma."""
+    """Map one SAC action to the rerouting interval; preserve the other knobs."""
     if len(action) != 1:
         raise ValueError("SAC action must be one value")
     u = float(action[0])
@@ -94,52 +121,96 @@ class Boundary:
         if not math.isfinite(stats["total_trip_overhead_average"]) or stats["total_trip_overhead_average"] < 0:
             raise ValueError("Invalid monitored overhead average")
         n = stats["total_trips"]
-        # CrowdNav increments n before addToAverage: its average is sum / (n + 1).
+        # CrowdNav increments n before addToAverage: published average = sum / (n + 1).
         return cls(stats["step"], n, (n + 1) * stats["total_trip_overhead_average"], stats["driving_car_counter"])
 
 
-def measurement(start, end, overheads):
-    """The trips completed between two boundaries: exact median (reward) and mean (state)."""
+def monitoring_window(start, end):
+    """Window statistics reconstructed solely from the standard monitor."""
     ticks, trips = end.step - start.step, end.trips - start.trips
     overhead_sum = end.overhead_sum - start.overhead_sum
     if ticks <= 0 or trips < 0 or overhead_sum < -1e-7:
         raise RuntimeError("CrowdNav counters reset during a measurement")
-    if len(overheads) != trips:
-        raise RuntimeError("The trip log does not hold every trip of the window")
-    if not math.isclose(sum(overheads), overhead_sum, rel_tol=1e-8, abs_tol=1e-7):
-        raise RuntimeError("The trip log disagrees with the monitored cumulative overhead")
+    overhead_sum = max(0.0, overhead_sum)
     return dict(start_step=start.step, end_step=end.step, ticks=ticks, trips=trips,
-                overhead=median(overheads) if trips else None,
                 mean_overhead=overhead_sum / trips if trips else None,
+                completion_rate=trips / ticks,
                 population_start=start.population, population_end=end.population)
 
 
-def observation(window, history, config, settings):
-    """The state. `history` holds the mean overheads of earlier windows (newest last)."""
-    s, history = settings, list(history)[-settings.history_windows:]
+def measurement(start, end, overheads):
+    """Training-only reward measurement with exact individual-trip median."""
+    window = monitoring_window(start, end)
+    if len(overheads) != window["trips"]:
+        raise RuntimeError("The trip log does not hold every trip of the window")
+    if not math.isclose(sum(overheads), end.overhead_sum - start.overhead_sum,
+                        rel_tol=1e-8, abs_tol=1e-7):
+        raise RuntimeError("The trip log disagrees with the monitored cumulative overhead")
+    return dict(window, overhead=median(overheads) if overheads else None)
+
+
+def boundary_at_or_before(boundaries, tick):
+    """Latest observed boundary at/before tick, or earliest available during startup."""
+    for boundary in reversed(boundaries):
+        if boundary.step <= tick:
+            return boundary
+    return boundaries[0]
+
+
+def observation_windows(boundaries, end, settings):
+    """Recent rolling window and a separate, preceding reference window.
+
+    Missing tick snapshots are not interpolated: use the last observed boundary
+    at or before each target and normalize using the actual elapsed ticks.
+    During startup the reference may be shorter than requested or absent.
+    """
+    start = boundary_at_or_before(boundaries, end.step - settings.observation_ticks)
+    reference_start = boundary_at_or_before(boundaries, start.step - settings.reference_ticks)
+    recent = monitoring_window(start, end)
+    reference = (monitoring_window(reference_start, start)
+                 if reference_start.step < start.step else None)
+    return recent, reference, reference_start
+
+
+def relative_change(value, reference):
+    """Bound the relative change; absent references provide no trend signal."""
+    if value is None or reference is None:
+        return 0.0
+    return clip_unit((value - reference) / max(reference, 1e-6))
+
+
+def observation(window, reference, config, settings):
+    """Seven features in the exact order declared by FEATURES."""
+    s = settings
     mean = window["mean_overhead"]
-    if mean is None:
-        mean = history[-1] if history else s.overhead_scale
-    ratio = 0.0
-    if history:
-        reference = sum(history) / len(history)
-        ratio = max(-1.0, min(1.0, (mean - reference) / max(reference, 1e-6)))
+    reference_mean = reference["mean_overhead"] if reference is not None else None
+    reference_rate = reference["completion_rate"] if reference is not None else None
+    # No completed trips means overhead is unknown, not zero. Use the reference
+    # or the normalization scale; the zero completion rate still signals a stall.
+    overhead = mean if mean is not None else (
+        reference_mean if reference_mean is not None else s.overhead_scale)
+    rate = window["completion_rate"]
     change = (window["population_end"] - window["population_start"]) / s.population_scale
-    return [mean / s.overhead_scale,                                                   # overhead
-            ratio,                                                                     # overhead_ratio
-            window["population_end"] / s.population_scale,                             # population
-            max(-1.0, min(1.0, change)),                                               # population_change
-            log_scale(config["re_route_every_ticks"], s.reroute_min, s.reroute_max)]   # reroute
+    return [overhead / s.overhead_scale,
+            relative_change(mean, reference_mean),
+            rate / s.completion_rate_scale,
+            relative_change(rate, reference_rate),
+            window["population_end"] / s.population_scale,
+            clip_unit(change),
+            log_scale(config["re_route_every_ticks"], s.reroute_min, s.reroute_max)]
 
 
 def reward(window, routes, cars, settings):
-    """Negative normalised window median overhead, minus the relative excess over the route budget."""
-    median_overhead = window["overhead"] if window["overhead"] is not None else 30.0  # no trip completed
+    """Existing CC3 reward, applied to the non-overlapping decision interval."""
+    median_overhead = window["overhead"] if window["overhead"] is not None else 30.0
     budget = settings.route_rate_budget * cars * window["ticks"]
+    # The configured scenarios have active traffic; guard an empty-car window
+    # rather than insert an undefined reward into the replay buffer.
+    if not math.isfinite(budget) or budget <= 0:
+        raise RuntimeError("Routing budget must be positive in a reward window")
     excess = max(0.0, routes / budget - 1.0)
     normalized = median_overhead / settings.median_reference
     raw = -normalized - settings.route_penalty * excess
-    # Every episode has the same number of decisions, so a constant shift and a scale leave the best policy unchanged.
     return dict(reward=(raw + settings.reward_offset) * settings.reward_scale,
                 normalized_median=normalized, route_excess=excess, routes=routes, mean_cars=cars)
 
@@ -182,15 +253,12 @@ class FrozenActor:
 
 
 class DecisionController:
-    """One outstanding action per decision window, with confirmation of each command.
+    """Periodic SAC decisions with rolling observations and command confirmation.
 
-    The trainer calls monitor(), analyze(), plan(action) and execute(). A decision is possible once `phase`
-    is "ready". A reset, an unexpected knob change or an unconfirmed command raises; the trainer discards the
-    whole episode, so invalid transitions never reach replay.
-
-    Every episode first commands the start configuration. Decisions fall on the multiples of `decision_ticks`.
-    The state at a boundary describes the window since the previous boundary; the reward of the decision
-    taken there is measured over the following window.
+    First decision at observation_ticks, then every decision_ticks. The actual
+    observed boundary can be slightly later than its scheduled tick. Rewards
+    partition the time after the first decision without overlap. One command
+    may be in flight; failed or unconfirmed training episodes are discarded.
     """
 
     def __init__(self, client, settings, log=None):
@@ -201,7 +269,7 @@ class DecisionController:
         self.window_start = self.state = self.pending = self.transition = None
         self.deadline = self.last_attempt_step = None
         self.attempts = self.transition_count = 0
-        self.means = deque(maxlen=settings.history_windows)
+        self.boundaries = deque()
 
     def monitor(self):
         self.snapshot = self.client.snapshot()
@@ -225,23 +293,27 @@ class DecisionController:
             if current.step == self.latest.step:
                 return
         self.latest, self.config = current, config
+        self.boundaries.append(current)
         if self.phase == "acquire":
             start = dict(re_route_every_ticks=s.start_reroute, freshness_cut_off_value=s.cutoff,
                          route_random_sigma=s.route_random_sigma)
             self.expected = dict(config, **start)
-            self.window_start = current
             self.phase = "initialize"
             self.log(dict(event="start_configuration_requested", step=current.step, configuration=self.expected))
         if self.phase == "initialize":
             if not configurations_match(config, self.expected):
                 return
-            self.phase, self.deadline = "periodic", s.decision_ticks
+            self.phase, self.deadline = "periodic", s.observation_ticks
             self.log(dict(event="acquisition", step=current.step, configuration=config))
         if self.phase == "await_application":
             if configurations_match(config, self.expected):
+                if current.step >= self.deadline:
+                    raise RuntimeError("Action confirmed too late for its reward window")
                 self._confirm()
             elif not configurations_match(config, self.pending["old_configuration"]):
                 raise RuntimeError("Unexpected configuration while awaiting application")
+            elif current.step >= self.deadline:
+                raise RuntimeError("Action not confirmed within its decision interval")
             return
         if not configurations_match(config, self.expected):
             raise RuntimeError("Configuration drift; discard the episode")
@@ -249,27 +321,33 @@ class DecisionController:
             self._close_window(current, config)
 
     def _close_window(self, end, config):
-        s, start = self.settings, self.window_start
+        s = self.settings
         if end.step >= self.deadline + s.decision_ticks:
             raise RuntimeError("Missed a complete decision window")
-        window = measurement(start, end, self.client.trip_overheads(start.trips, end.trips))
-        state = observation(window, self.means, config, s)
+        recent, reference, reference_start = observation_windows(self.boundaries, end, s)
+        state = observation(recent, reference, config, s)
         if self.pending is None:
-            self.log(dict(event="initial_window", window=window, state=state))
+            self.log(dict(event="initial_window", window=recent, reference_window=reference, state=state))
         else:
+            start = self.window_start
+            # Only the reward needs exact trip overheads and exact router counts.
+            after = measurement(start, end, self.client.trip_overheads(start.trips, end.trips))
             routes, cars = self.client.route_window(start.step, end.step)
-            self.transition = dict(**self.pending, after=window, next_state=state, **reward(window, routes, cars, s))
+            self.transition = dict(**self.pending, after=after, next_state=state,
+                                   observation_window=recent, reference_window=reference,
+                                   **reward(after, routes, cars, s))
             self.transition_count += 1
             self.log(dict(event="transition", **self.transition))
-        if window["mean_overhead"] is not None:
-            self.means.append(window["mean_overhead"])
+        # Retain the reference's first boundary and every later snapshot.
+        while self.boundaries[0].step < reference_start.step:
+            self.boundaries.popleft()
         self.window_start, self.state, self.pending = end, state, None
         self.deadline += s.decision_ticks
         self.phase = "ready"
 
     def plan(self, action):
         if self.phase != "ready":
-            raise RuntimeError("A complete window is required before planning")
+            raise RuntimeError("A complete observation is required before planning")
         desired = action_configuration(action, self.config, self.settings)
         self.pending = dict(state=list(self.state), action=[float(x) for x in action], decision_step=self.latest.step,
                             old_configuration=dict(self.config), requested_configuration=desired)
@@ -294,8 +372,7 @@ class DecisionController:
             raise RuntimeError("Configuration was not confirmed after the allowed attempts")
         self.last_attempt_step = step
         self.attempts += 1
-        # The API forwards every knob in the payload: send all nine, the latest monitored values with the
-        # decided ones on top (so the scenario's car target is kept).
+        # All nine knobs are sent; preserve the scenario's latest car target.
         command = dict(self.config, **{key: self.expected[key] for key in DECIDED})
         try:
             self.client.apply(command)

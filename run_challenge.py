@@ -12,7 +12,7 @@ from UPISAS.strategies.cc3_strategy import CC3Strategy
 
 
 FINAL_STEP = 10_000
-POLL_INTERVAL = 0.05
+POLL_INTERVAL = 0.03
 STALL_TIMEOUT = 120
 
 
@@ -59,7 +59,8 @@ def run(strategy):
 
     while True:
         try:
-            strategy.monitor()
+            if strategy.monitor() is False:
+                raise RuntimeError("Monitoring snapshot unavailable")
             stats = strategy.knowledge.monitored_data["car_stats"][-1]
             step = stats["step"]
             trips = stats["total_trips"]

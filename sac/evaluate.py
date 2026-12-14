@@ -85,9 +85,12 @@ class Deployed:
         self.strategy = strategy_class(exemplar, model=model)
 
     def step(self, snapshot):
-        self.strategy.monitor()
+        if not self.strategy.monitor(snapshot=snapshot):
+            return
+
         if self.strategy.analyze():
             self.strategy.plan()
+
         self.strategy.execute()
 
 
@@ -123,7 +126,7 @@ def drive(arm, exemplar, options):
             print(f"[{arm}] retrying after: {exc}", flush=True)
         if time.monotonic() - last_progress > 180:
             raise TimeoutError("No simulation progress for 180 seconds")
-        time.sleep(0.05)
+        time.sleep(0.03)
 
 
 def run_one(arm, seed, options):

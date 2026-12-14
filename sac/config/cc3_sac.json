@@ -1,11 +1,14 @@
+
 {
   "environment": {
-    "decision_ticks": 500,
+    "decision_ticks": 100,
+    "observation_ticks": 200,
+    "reference_ticks": 600,
     "overhead_scale": 2.7,
+    "completion_rate_scale": 0.3,
     "population_scale": 750,
-    "history_windows": 3,
-    "reroute_min": 80,
-    "reroute_max": 100,
+    "reroute_min": 30,
+    "reroute_max": 150,
     "start_reroute": 90,
     "cutoff": 1000,
     "route_random_sigma": 0.0,
@@ -22,7 +25,7 @@
     "buffer_size": 50000,
     "learning_starts": 32,
     "batch_size": 32,
-    "gamma": 0.95,
+    "gamma": 0.99,
     "tau": 0.005,
     "train_freq": 1,
     "gradient_steps": 4,
@@ -34,49 +37,42 @@
     "device": "cpu",
     "policy_kwargs": {
       "net_arch": {
-        "pi": [
-          32,
-          32
-        ],
-        "qf": [
-          64,
-          64
-        ]
+        "pi": [32, 32],
+        "qf": [64, 64]
       },
       "n_critics": 2,
       "share_features_extractor": false,
       "optimizer_kwargs": {
         "eps": 1e-08,
         "weight_decay": 0,
-        "betas": [
-          0.9,
-          0.999
-        ]
+        "betas": [0.9, 0.999]
       }
     },
     "replay_buffer_kwargs": {
       "handle_timeout_termination": true
     },
-    "n_steps": 3
+    "n_steps": 5
   },
   "training": {
     "rounds": 8,
     "parallel": 6,
     "warmup_episodes": 6,
-    "warmup_reroute": [
-      80,
-      87,
-      93,
-      100
-    ],
+    "warmup_reroute": [30, 60, 90, 120, 150],
     "learning_starts": 100,
     "updates_per_transition": 4,
     "first_simulator_seed": 5000,
     "learner_seed": 0,
     "scenario_mix": {
-      "cc3_test": 0.15,
+      "cc3_test": 0.0,
       "top_load": 0.5,
-      "first_seed": 100000
+      "first_seed": 100000,
+      "families": {
+        "stable": 0.10,
+        "population_only": 0.20,
+        "blockage_only": 0.20,
+        "repeated_blockages": 0.20,
+        "combined": 0.30
+      }
     },
     "top_load_roads": [
       "2846#6",

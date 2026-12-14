@@ -73,7 +73,7 @@ class CrowdNav:
                 reason = str(exc)
 
             print(f"Waiting for CrowdNav: {reason}", flush=True)
-            time.sleep(0.25)
+            time.sleep(0.03)
 
         raise TimeoutError(
             f"CrowdNav did not become ready at "
