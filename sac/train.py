@@ -362,7 +362,7 @@ def train(args):
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
     write_json(output / "scenario_schedule.json", [dict(case, episode_index=i, simulator_seed=training["first_simulator_seed"] + i,
-                                                          warmup=i < training["warmup_episodes"])
+                                                          warmup=(i < training["warmup_episodes"] or i % training["parallel"] == (i // training["parallel"]) % training["parallel"]))
                for i, case in enumerate(planned, start=episodes)])
     print(json.dumps(dict(expected_decisions_per_episode=steps, planned_episodes=total,
                           planned_transitions=steps * total,

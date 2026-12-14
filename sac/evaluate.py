@@ -115,7 +115,16 @@ def drive(arm, exemplar, options):
     if arm == "baseline":
         policy = Baseline(exemplar, options["baseline_class"])
     elif arm.startswith("sac:"):
-        policy = Deployed(exemplar, options["strategy_class"], arm.partition("@")[2])
+        model_path = arm.partition("@")[2]
+        model_data = json.loads(Path(model_path).read_text())
+
+        strategy_class = (
+            options["strategy_class_v1"]
+            if len(model_data["features"]) == 7
+            else options["strategy_class"]
+        )
+
+    policy = Deployed(exemplar, strategy_class, model_path)
     elif arm.startswith("static:"):
         policy = Static(exemplar, arm)
     else:
@@ -167,7 +176,7 @@ def run_one(arm, seed, options):
         run.start().close()
         exemplar = options["exemplar_class"](run.endpoint)
         drive(arm, exemplar, options)
-        run.wait_finished()
+        result = run.wait_finished()
 
         if arm.startswith("static:"):
             expected = Static.parse_knobs(arm)
@@ -187,7 +196,8 @@ def run_one(arm, seed, options):
                         )
 
         summary = summarize(directory)
-
+        row["routing_duration"] = summary.get("median_routing_duration")
+        
     finally:
         run.close()
     row = dict(arm=label(arm), seed=seed, scenario=options["scenario_name"], median=summary["median_overhead"],
@@ -244,7 +254,15 @@ def main():
         options["baseline_class"] = load_module("course_baseline", args.baseline_file).CC3Baseline
     if any(arm.startswith("sac:") for arm in args.arm):
         options["strategy_class"] = load_module(
-            "release_strategy", REPOSITORY / "UPISAS/strategies/cc3_strategy.py").CC3Strategy
+            "release_strategy",
+            REPOSITORY / "UPISAS/strategies/cc3_strategy.py"
+        ).CC3Strategy
+
+        options["strategy_class_v1"] = load_module(
+            "release_strategy_v1",
+            REPOSITORY / "UPISAS/strategies/cc3_strategy_v1.py"
+        ).CC3Strategy
+    
     jobs = [(arm, seed) for seed in args.seeds for arm in args.arm]
     with ThreadPoolExecutor(args.parallel) as pool:
         futures = [pool.submit(run_one, arm, seed, options) for arm, seed in jobs]

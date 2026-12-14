@@ -23,8 +23,14 @@ KNOBS = (
     "re_route_every_ticks", "total_car_counter", "edge_average_influence",
 )
 FEATURES = (
-    "overhead", "overhead_ratio", "completion_rate", "completion_rate_ratio",
-    "population", "population_change", "reroute",
+    "overhead",
+    "overhead_ratio",
+    "normalized_throughput",
+    "normalized_throughput_ratio",
+    "population",
+    "population_change",
+    "reroute",
+    "freshness",
 )
 DECIDED = ("re_route_every_ticks", "freshness_cut_off_value", "route_random_sigma")
 
@@ -40,11 +46,13 @@ class Settings:
     reroute_min: int = 30
     reroute_max: int = 150
     start_reroute: int = 90
-    cutoff: int = 1000
+    cutoff_min: int = 200
+    cutoff_max: int = 1000
+    cutoff: int = 600
     route_random_sigma: float = 0.0
     median_reference: float = 2.1
     route_rate_budget: float = 0.00548
-    route_penalty: float = 3.0
+    route_penalty: float = 0.3
     reward_offset: float = 1.0
     reward_scale: float = 10.0
     retry_ticks: int = 20
@@ -211,8 +219,8 @@ class FrozenActor:
             if not all(math.isfinite(v) for v in [*biases, *(w for row in weights for w in row)]):
                 raise ValueError("Nonfinite weights")
             width = len(biases)
-        if width != 1:
-            raise ValueError("Expected one actor output")
+        if width != 2:
+            raise ValueError("Expected two actor outputs")
 
     @classmethod
     def load(cls, path):
