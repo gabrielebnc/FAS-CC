@@ -48,7 +48,7 @@ class Spaces(gym.Env):
 
     def __init__(self):
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (len(FEATURES),), np.float32)
-        self.action_space = gym.spaces.Box(-1, 1, (1,), np.float32)
+        self.action_space = gym.spaces.Box(-1, 1, (2,), np.float32)
 
 
 def make_model(learner, seed):
@@ -76,14 +76,44 @@ def snapshot_policy(model):
     return act
 
 
-def warmup_actions(intervals, settings, generator, steps):
-    """Scripted actions covering the configured intervals in shuffled passes."""
-    if not intervals or any(not settings.reroute_min <= i <= settings.reroute_max for i in intervals):
-        raise ValueError("Warm-up intervals must be nonempty and within the action bounds")
-    actions = [[log_scale(i, settings.reroute_min, settings.reroute_max)] for i in intervals]
+def warmup_actions(
+    intervals, freshness_values, settings,
+    generator, steps, hold_steps
+):
+    """Explore combinations and maintain them for several decisions."""
+
+    if not intervals or any(
+        not settings.reroute_min <= i <= settings.reroute_max
+        for i in intervals
+    ):
+        raise ValueError("Invalid warm-up rerouting intervals")
+
+    if not freshness_values or any(
+        not settings.cutoff_min <= f <= settings.cutoff_max
+        for f in freshness_values
+    ):
+        raise ValueError("Invalid warm-up freshness values")
+
+    if hold_steps <= 0:
+        raise ValueError("hold_steps must be positive")
+
+    actions = [
+        [
+            log_scale(i, settings.reroute_min, settings.reroute_max),
+            log_scale(f, settings.cutoff_min, settings.cutoff_max)
+        ]
+        for i in intervals
+        for f in freshness_values
+    ]
+
     schedule = []
+
     while len(schedule) < steps:
-        schedule.extend(actions[k] for k in generator.permutation(len(actions)))
+        for k in generator.permutation(len(actions)):
+            schedule.extend(
+                list(actions[k]) for _ in range(hold_steps)
+            )
+
     return schedule[:steps]
 
 
@@ -294,7 +324,8 @@ def train(args):
         raise ValueError("Invalid warm-up or replay learning threshold")
     if training["updates_per_transition"] <= 0:
         raise ValueError("updates_per_transition must be positive")
-    warmup_actions(training["warmup_reroute"], settings, np.random.default_rng(0), steps)
+    warmup_actions(training["warmup_reroute"], training["warmup_freshness"], settings, np.random.default_rng(0), steps, training["exploration_hold_steps"])
+
 
     roads = scenarios.main_roads(args.crowdnav_dir / "crowdnav/app/map/eichstaedt.net.xml")
     busy_roads = [pair for pair in roads if pair[0] in training["top_load_roads"]]
@@ -346,9 +377,30 @@ def train(args):
             offset = (round_number - 1) * training["parallel"]
             for index, case in enumerate(planned[offset:offset + training["parallel"]], start=episodes):
                 scripted = None
-                if index < training["warmup_episodes"]:
-                    rng = np.random.default_rng(np.random.SeedSequence([training["learner_seed"], index]))
-                    scripted = warmup_actions(training["warmup_reroute"], settings, rng, steps)
+
+                batch = index // training["parallel"]
+                slot = index % training["parallel"]
+
+                exploratory = (
+                    index < training["warmup_episodes"]
+                    or slot == batch % training["parallel"]
+                )
+
+                if exploratory:
+                    rng = np.random.default_rng(
+                        np.random.SeedSequence([training["learner_seed"], index])
+                    )
+
+                    scripted = warmup_actions(
+                        training["warmup_reroute"],
+                        training["warmup_freshness"],
+                        settings,
+                        rng,
+                        steps,
+                        training["exploration_hold_steps"]
+                    )
+
+                
                 specs.append(dict(**case, seed=training["first_simulator_seed"] + index,
                                   directory=output / "episodes" / f"episode-{index:04d}-{case['name']}",
                                   settings=settings, policy=policy, scripted=scripted,

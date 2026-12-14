@@ -14,7 +14,7 @@
     "route_random_sigma": 0.0,
     "median_reference": 2.1,
     "route_rate_budget": 0.00548,
-    "route_penalty": 3.0,
+    "route_penalty": 0.3,
     "reward_offset": 1.0,
     "reward_scale": 10.0,
     "retry_ticks": 20,

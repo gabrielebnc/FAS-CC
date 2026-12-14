@@ -52,17 +52,23 @@ def load_module(name, path):
 
 
 class Static:
-    """Send one fixed configuration once, keeping every other knob (and the scenario's car count)."""
+    """Fixed configuration applied at simulator startup."""
 
     def __init__(self, exemplar, arm):
-        self.exemplar, self.sent = exemplar, False
-        self.knobs = {SHORT_NAMES[key]: float(value) if "." in value else int(value)
-                      for key, value in (item.split("=") for item in arm.removeprefix("static:").split(","))}
+        self.knobs = self.parse_knobs(arm)
+
+    @staticmethod
+    def parse_knobs(arm):
+        return {
+            SHORT_NAMES[key]: float(value) if "." in value else int(value)
+            for key, value in (
+                item.split("=")
+                for item in arm.removeprefix("static:").split(",")
+            )
+        }
 
     def step(self, snapshot):
-        if not self.sent:
-            self.exemplar.apply(dict(snapshot["configs"], **self.knobs))
-            self.sent = True
+        pass
 
 
 class Baseline:
@@ -116,6 +122,7 @@ def drive(arm, exemplar, options):
         raise ValueError(f"Unknown arm {arm}")
     first_step = exemplar.start_run()["car_stats"]["step"]
     last_step, last_progress = None, time.monotonic()
+    last_reported = -1
     while True:
         try:
             snapshot = exemplar.snapshot()
@@ -126,6 +133,15 @@ def drive(arm, exemplar, options):
                 return
             if step != last_step:
                 last_step, last_progress = step, time.monotonic()
+
+                if step // 1000 > last_reported:
+                    last_reported = step // 1000
+                    print(
+                        f"[{arm}] Progress: {step}/{FINAL_STEP} "
+                        f"({100 * step / FINAL_STEP:.1f}%)",
+                        flush=True
+                    )
+
                 policy.step(snapshot)
         except (requests.RequestException, RuntimeError, ValueError, KeyError) as exc:
             print(f"[{arm}] retrying after: {exc}", flush=True)
@@ -138,14 +154,40 @@ def run_one(arm, seed, options):
     directory = options["output"] / options["scenario_name"] / re.sub(r"[^\w=.,-]+", "_", label(arm)) / f"seed-{seed}"
     if (directory / "summary.json").exists():
         return
+    
+    initial = dict(DEFAULTS)
+
+    if arm.startswith("static:"):
+        initial.update(Static.parse_knobs(arm))
+
     run = DockerRun(directory, seed, FINAL_STEP, options["crowdnav_dir"], options["crowdnav_image"],
-                    options["api_image"], initial=DEFAULTS, scenario=options["scenario"])
+                    options["api_image"], initial=initial, scenario=options["scenario"])
+
     try:
         run.start().close()
         exemplar = options["exemplar_class"](run.endpoint)
         drive(arm, exemplar, options)
         run.wait_finished()
+
+        if arm.startswith("static:"):
+            expected = Static.parse_knobs(arm)
+
+            if not result["configs"]:
+                raise RuntimeError("Missing configuration history")
+
+            for entry in result["configs"]:
+                actual = entry["configuration"]
+
+                for key, value in expected.items():
+                    if actual[key] != value:
+                        raise RuntimeError(
+                            f"Static configuration mismatch at "
+                            f"tick {entry['step']}: "
+                            f"{key}={actual[key]}, expected {value}"
+                        )
+
         summary = summarize(directory)
+
     finally:
         run.close()
     row = dict(arm=label(arm), seed=seed, scenario=options["scenario_name"], median=summary["median_overhead"],
@@ -207,9 +249,15 @@ def main():
     with ThreadPoolExecutor(args.parallel) as pool:
         futures = [pool.submit(run_one, arm, seed, options) for arm, seed in jobs]
     failures = [future.exception() for future in futures if future.exception()]
-    report(args.output)
+
     for failure in failures:
-        print("FAILED:", repr(failure))
+        print("FAILED:", repr(failure), flush=True)
+
+    if (args.output / "results.jsonl").exists():
+        report(args.output)
+    else:
+        print("No successful evaluation runs.", flush=True)
+
     return 1 if failures else 0
 
 

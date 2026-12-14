@@ -113,7 +113,12 @@ def main():
             if config["total_car_counter"] != scenario_cars:
                 raise RuntimeError("The car count differs from the scenario")
             cars = message["car_stats"]["driving_car_counter"]
-            route_log.write(json.dumps(dict(step=step_number, routes=routes, cars=cars)) + "\n")
+            route_log.write(json.dumps(dict(
+                step=step_number,
+                routes=routes,
+                cars=cars,
+                routing_duration=message["car_stats"]["routing_duration"]
+            )) + "\n")
             if not configs or configs[-1]["configuration"] != config:
                 configs.append(dict(step=step_number, configuration=dict(config)))
             original_monitor_publish(topic, message)

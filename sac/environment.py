@@ -30,8 +30,22 @@ STARTUP_KNOBS = dict(explorationPercentage="exploration_percentage", reRouteEver
 
 
 def command(*args):
-    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=300).stdout
+    try:
+        return subprocess.run(
+            args,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=300
+        ).stdout
 
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(
+            f"Docker command failed: {exc.cmd}\n"
+            f"Exit code: {exc.returncode}\n"
+            f"STDOUT: {exc.stdout}\n"
+            f"STDERR: {exc.stderr}"
+        ) from exc
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
@@ -142,5 +156,19 @@ def summarize(directory):
             raise ValueError("Published overhead disagrees with the individual trips")
         result.update(mean_overhead=statistics.mean(overheads), median_overhead=statistics.median(overheads),
                       p95_overhead=float(np.quantile(overheads, 0.95)))
+    route_records = [
+        json.loads(line)
+        for line in (directory / "routes.jsonl").read_text().splitlines()
+    ]
+
+    durations = [
+        r["routing_duration"]
+        for r in route_records
+        if "routing_duration" in r and r["step"] > 200
+    ]
+
+    if durations:
+        result["median_routing_duration"] = statistics.median(durations)
+        result["mean_routing_duration"] = statistics.mean(durations)
     write_json(directory / "summary.json", result)
     return result

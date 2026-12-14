@@ -20,8 +20,14 @@ KNOBS = (
     "re_route_every_ticks", "total_car_counter", "edge_average_influence",
 )
 FEATURES = (
-    "overhead", "overhead_ratio", "completion_rate", "completion_rate_ratio",
-    "population", "population_change", "reroute",
+    "overhead",
+    "overhead_ratio",
+    "normalized_throughput",
+    "normalized_throughput_ratio",
+    "population",
+    "population_change",
+    "reroute",
+    "freshness",
 )
 DECIDED = ("re_route_every_ticks", "freshness_cut_off_value", "route_random_sigma")
 
@@ -37,6 +43,8 @@ class Settings:
     reroute_min: int
     reroute_max: int
     start_reroute: int
+    cutoff_min: int
+    cutoff_max: int
     cutoff: int
     route_random_sigma: float
     median_reference: float
@@ -71,6 +79,8 @@ class Settings:
                 raise ValueError(f"{name} must be nonnegative and finite")
         if not math.isfinite(self.reward_offset):
             raise ValueError("reward_offset must be finite")
+        if not 0 < self.cutoff_min < self.cutoff < self.cutoff_max:
+            raise ValueError("Invalid freshness action bounds")
 
     @classmethod
     def from_dict(cls, data):
@@ -87,16 +97,31 @@ def log_scale(value, low, high):
 
 
 def action_configuration(action, current, settings):
-    """Map one SAC action to the rerouting interval; preserve the other knobs."""
-    if len(action) != 1:
-        raise ValueError("SAC action must be one value")
-    u = float(action[0])
-    if not -1 <= u <= 1:
-        raise ValueError("SAC action must lie in [-1, 1]")
+    """Map two SAC actions to rerouting and freshness."""
+    if len(action) != 2:
+        raise ValueError("SAC action must contain two values")
+
+    u, v = map(float, action)
+
+    if not (-1 <= u <= 1 and -1 <= v <= 1):
+        raise ValueError("SAC actions must lie in [-1, 1]")
+
     s = settings
-    interval = s.reroute_min * (s.reroute_max / s.reroute_min) ** ((u + 1) / 2)
-    return dict(current, re_route_every_ticks=round(interval), freshness_cut_off_value=s.cutoff,
-                route_random_sigma=s.route_random_sigma)
+
+    interval = s.reroute_min * (
+        s.reroute_max / s.reroute_min
+    ) ** ((u + 1) / 2)
+
+    freshness = s.cutoff_min * (
+        s.cutoff_max / s.cutoff_min
+    ) ** ((v + 1) / 2)
+
+    return dict(
+        current,
+        re_route_every_ticks=round(interval),
+        freshness_cut_off_value=round(freshness),
+        route_random_sigma=s.route_random_sigma
+    )
 
 
 def configurations_match(actual, expected):
@@ -179,40 +204,86 @@ def relative_change(value, reference):
     return clip_unit((value - reference) / max(reference, 1e-6))
 
 
+def normalized_throughput(window, settings):
+    if window is None:
+        return None
+
+    population = max(
+        1.0,
+        (window["population_start"] +
+         window["population_end"]) / 2
+    )
+
+    return (
+        window["completion_rate"]
+        * settings.population_scale
+        / population
+    )
+
 def observation(window, reference, config, settings):
-    """Seven features in the exact order declared by FEATURES."""
+    """Eight features in the exact order declared by FEATURES."""
     s = settings
+
     mean = window["mean_overhead"]
-    reference_mean = reference["mean_overhead"] if reference is not None else None
-    reference_rate = reference["completion_rate"] if reference is not None else None
-    # No completed trips means overhead is unknown, not zero. Use the reference
-    # or the normalization scale; the zero completion rate still signals a stall.
+    reference_mean = (
+        reference["mean_overhead"]
+        if reference is not None else None
+    )
+
     overhead = mean if mean is not None else (
-        reference_mean if reference_mean is not None else s.overhead_scale)
-    rate = window["completion_rate"]
-    change = (window["population_end"] - window["population_start"]) / s.population_scale
-    return [overhead / s.overhead_scale,
-            relative_change(mean, reference_mean),
-            rate / s.completion_rate_scale,
-            relative_change(rate, reference_rate),
-            window["population_end"] / s.population_scale,
-            clip_unit(change),
-            log_scale(config["re_route_every_ticks"], s.reroute_min, s.reroute_max)]
+        reference_mean if reference_mean is not None
+        else s.overhead_scale
+    )
+
+    rate = normalized_throughput(window, s)
+    reference_rate = normalized_throughput(reference, s)
+
+    change = (
+        window["population_end"] - window["population_start"]
+    ) / s.population_scale
+
+    return [
+        overhead / s.overhead_scale,
+        relative_change(mean, reference_mean),
+        rate / s.completion_rate_scale,
+        relative_change(rate, reference_rate),
+        window["population_end"] / s.population_scale,
+        clip_unit(change),
+        log_scale(
+            config["re_route_every_ticks"],
+            s.reroute_min,
+            s.reroute_max
+        ),
+        log_scale(
+            config["freshness_cut_off_value"],
+            s.cutoff_min,
+            s.cutoff_max
+        )
+    ]
 
 
 def reward(window, routes, cars, settings):
-    """Existing CC3 reward, applied to the non-overlapping decision interval."""
+    """Continuous weighted objective for overhead and routing cost."""
     median_overhead = window["overhead"] if window["overhead"] is not None else 30.0
     budget = settings.route_rate_budget * cars * window["ticks"]
-    # The configured scenarios have active traffic; guard an empty-car window
-    # rather than insert an undefined reward into the replay buffer.
+
     if not math.isfinite(budget) or budget <= 0:
         raise RuntimeError("Routing budget must be positive in a reward window")
-    excess = max(0.0, routes / budget - 1.0)
+
     normalized = median_overhead / settings.median_reference
-    raw = -normalized - settings.route_penalty * excess
-    return dict(reward=(raw + settings.reward_offset) * settings.reward_scale,
-                normalized_median=normalized, route_excess=excess, routes=routes, mean_cars=cars)
+    route_ratio = routes / budget
+    excess = max(0.0, route_ratio - 1.0)
+
+    raw = -0.7 * normalized - settings.route_penalty * route_ratio
+
+    return dict(
+        reward=(raw + settings.reward_offset) * settings.reward_scale,
+        normalized_median=normalized,
+        route_ratio=route_ratio,
+        route_excess=excess,
+        routes=routes,
+        mean_cars=cars
+    )
 
 
 def dense(layer, values):
@@ -235,8 +306,8 @@ class FrozenActor:
             if not all(math.isfinite(v) for v in [*biases, *(w for row in weights for w in row)]):
                 raise ValueError("Nonfinite weights")
             width = len(biases)
-        if width != 1:
-            raise ValueError("Expected one actor output")
+        if width != 2:
+            raise ValueError("Expected two actor outputs")
 
     @classmethod
     def load(cls, path):
