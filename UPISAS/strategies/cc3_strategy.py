@@ -256,7 +256,7 @@ class CC3Strategy(Strategy):
         self.attempts, self.last_attempt_step = 0, None
         self.knowledge.analysis_data.clear()
 
-    def monitor(self, **kwargs):
+    def monitor(self, snapshot=None, **kwargs):
         try:
             data = (
                 self.exemplar.snapshot()

@@ -84,6 +84,11 @@ class Deployed:
     def __init__(self, exemplar, strategy_class, model):
         self.strategy = strategy_class(exemplar, model=model)
 
+        if self.strategy.actor is None:
+            raise RuntimeError(
+                f"Evaluation requires a compatible SAC model: {model}"
+            )
+
     def step(self, snapshot):
         if not self.strategy.monitor(snapshot=snapshot):
             return

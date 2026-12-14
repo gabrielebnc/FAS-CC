@@ -8,10 +8,11 @@ import requests
 class CrowdNav:
     def __init__(self, base_endpoint="http://localhost:8080"):
         self.base_endpoint = base_endpoint.rstrip("/")
+        self.session = requests.Session()
 
     def snapshot(self):
         """Retrieve and validate the latest monitoring snapshot."""
-        response = requests.get(
+        response = self.session.get(
             f"{self.base_endpoint}/monitor/",
             timeout=5,
         )
@@ -36,7 +37,7 @@ class CrowdNav:
 
     def apply(self, configuration):
         """Submit a complete plan through CrowdNav's standard command endpoint."""
-        response = requests.put(f"{self.base_endpoint}/execute/", json=configuration, timeout=5)
+        response = self.session.put(f"{self.base_endpoint}/execute/", json=configuration, timeout=5)
         response.raise_for_status()
         result = response.json()
         if not isinstance(result, dict) or result.get("status") != "success":
