@@ -56,7 +56,7 @@
     "n_steps": 5
   },
   "training": {
-    "rounds": 14,
+    "rounds": 8,
     "parallel": 6,
     "warmup_episodes": 12,
     "warmup_reroute": [30, 60, 90, 120, 150],

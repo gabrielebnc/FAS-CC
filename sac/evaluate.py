@@ -124,7 +124,7 @@ def drive(arm, exemplar, options):
             else options["strategy_class"]
         )
 
-    policy = Deployed(exemplar, strategy_class, model_path)
+        policy = Deployed(exemplar, strategy_class, model_path)
     elif arm.startswith("static:"):
         policy = Static(exemplar, arm)
     else:
@@ -195,18 +195,28 @@ def run_one(arm, seed, options):
                             f"{key}={actual[key]}, expected {value}"
                         )
 
-        summary = summarize(directory)
-        row["routing_duration"] = summary.get("median_routing_duration")
-        
+                summary = summarize(directory)
+
     finally:
         run.close()
-    row = dict(arm=label(arm), seed=seed, scenario=options["scenario_name"], median=summary["median_overhead"],
-               mean=summary["mean_overhead"], routes=summary["routes"], trips=summary["trip_count"],
-               p95=summary["p95_overhead"], teleports=summary["teleports"])
+
+    row = dict(
+        arm=label(arm),
+        seed=seed,
+        scenario=options["scenario_name"],
+        median=summary["median_overhead"],
+        mean=summary["mean_overhead"],
+        routes=summary["routes"],
+        trips=summary["trip_count"],
+        p95=summary["p95_overhead"],
+        teleports=summary["teleports"],
+        routing_duration=summary.get("median_routing_duration")
+    )
+
     with results_lock, (options["output"] / "results.jsonl").open("a") as results:
         results.write(json.dumps(row) + "\n")
-    print(f"[{arm} seed {seed}] median {row['median']:.3f} routes {row['routes']}", flush=True)
 
+    print(f"[{arm} seed {seed}] median {row['median']:.3f} routes {row['routes']}", flush=True)
 
 def seed_range(text):
     low, _, high = text.partition("-")
