@@ -55,6 +55,10 @@ def main():
     for event in json.loads((output / "scenario.json").read_text()):
         events_by_tick.setdefault(event["tick"], []).append(event)
     scenario_cars = initial["total_car_counter"]
+    protect_population = (
+        os.environ.get("PROTECT_POPULATION", "1") == "1"
+    )
+    population_violations = 0
     configs, trip_count, routes, teleports = [], 0, 0, 0
     current_trip = {}
     original_step = traci.simulationStep
@@ -84,10 +88,11 @@ def main():
         return original_route(cls, *args, **kwargs)
 
     def commands():
-        """The scenario owns the car count: a command's total_car_counter is ignored."""
         command = original_commands()
-        if command is not None:
+
+        if command is not None and protect_population:
             command.pop("total_car_counter", None)
+
         return command
 
     def arrival(car, tick):
@@ -105,13 +110,26 @@ def main():
             return original_publish(message, topic)
 
         def monitor_publish(topic, message):
-            nonlocal teleports
+            nonlocal teleports, population_violations
             config, step_number = message["configs"], message["car_stats"]["step"]
             teleports += traci.simulation.getStartingTeleportNumber()
             if not configs and config != initial:
                 raise RuntimeError(f"Wrong initial configuration: {config}")
             if config["total_car_counter"] != scenario_cars:
-                raise RuntimeError("The car count differs from the scenario")
+                population_violations += 1
+
+                if population_violations == 1:
+                    print(
+                        f"Population mismatch at tick {step_number}: "
+                        f"expected {scenario_cars}, "
+                        f"actual {config['total_car_counter']}",
+                        flush=True
+                    )
+
+                if protect_population:
+                    raise RuntimeError(
+                        "The car count differs from the scenario"
+                    )
             cars = message["car_stats"]["driving_car_counter"]
             route_log.write(json.dumps(dict(
                 step=step_number,
@@ -140,9 +158,11 @@ def main():
             result = dict(seed=seed, final_step=Simulation.tick, trip_count=trip_count, routes=routes,
                           teleports=teleports, published_overhead=CarRegistry.totalTripOverheadAverage,
                           configs=configs)
+            result["population_violations"] = population_violations
             temporary = output / "result.tmp"
             temporary.write_text(json.dumps(result, indent=2, allow_nan=False))
             temporary.replace(output / "result.json")
+
         finally:
             traci.close()
 

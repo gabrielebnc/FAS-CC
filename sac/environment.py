@@ -58,7 +58,7 @@ def mount(source, target, writable=False):
 class DockerRun:
     """Own exactly one fresh Kafka/API/SUMO stack, with no shared Kafka state."""
 
-    def __init__(self, directory, seed, ticks, crowdnav_dir, crowdnav_image, api_image, initial, scenario=None):
+    def __init__(self, directory, seed, ticks, crowdnav_dir, crowdnav_image, api_image, initial, scenario=None, protect_population=True):
         self.crowdnav_dir = Path(crowdnav_dir).resolve()
         for part in ("crowdnav/app", "api/app", "api/specifications"):
             if not (self.crowdnav_dir / part).is_dir():
@@ -67,6 +67,7 @@ class DockerRun:
         self.initial, self.events = dict(initial), scenarios.resolve(scenario)
         self.images = dict(crowdnav=crowdnav_image, api=api_image)
         self.compose = self.endpoint = None
+        self.protect_population = protect_population
 
     def start(self):
         """Start the stack and return a client once the API answers."""
@@ -87,7 +88,8 @@ class DockerRun:
             "crowdnav": dict(image=self.images["crowdnav"], depends_on=healthy,
                              entrypoint=["python", "/results/simulation_worker.py"],
                              environment=dict(SIMULATION_SEED=str(self.seed), SIMULATION_TICKS=str(self.ticks),
-                                              PYTHONHASHSEED=str(self.seed), PYTHONUNBUFFERED="1"),
+                                              PYTHONHASHSEED=str(self.seed), PYTHONUNBUFFERED="1",
+                                              PROTECT_POPULATION=("1" if self.protect_population else "0")),
                              volumes=[mount(self.crowdnav_dir / "crowdnav", "/app"),
                                       mount(self.directory / "knobs.json", "/app/knobs.json"),
                                       mount(self.directory, "/results", writable=True)]),
@@ -143,7 +145,7 @@ class DockerRun:
                 self.compose = None
 
 
-def summarize(directory):
+def summarize(directory, strict=False):
     """Add the exact overhead statistics of a finished run to its result and write summary.json."""
     directory = Path(directory)
     result = json.loads((directory / "result.json").read_text())
@@ -160,6 +162,35 @@ def summarize(directory):
         json.loads(line)
         for line in (directory / "routes.jsonl").read_text().splitlines()
     ]
+    if strict:
+        if result["final_step"] != 10000:
+            raise ValueError("Incomplete simulation")
+
+        if not trips:
+            raise ValueError("No completed trips")
+
+        if result.get("population_violations", 0):
+            raise ValueError("Scenario population was overwritten")
+
+        measured = [
+            r for r in route_records
+            if r["step"] > 200
+        ]
+
+        expected_steps = list(
+            range(201, result["final_step"] + 1)
+        )
+
+        if [r["step"] for r in measured] != expected_steps:
+            raise ValueError("Incomplete routing measurements")
+
+        if any(
+            "routing_duration" not in r
+            or not np.isfinite(r["routing_duration"])
+            or r["routing_duration"] < 0
+            for r in measured
+        ):
+            raise ValueError("Invalid routing durations")
 
     durations = [
         r["routing_duration"]
@@ -170,5 +201,16 @@ def summarize(directory):
     if durations:
         result["median_routing_duration"] = statistics.median(durations)
         result["mean_routing_duration"] = statistics.mean(durations)
+
+    full_durations = [
+        r["routing_duration"]
+        for r in route_records
+        if "routing_duration" in r
+    ]
+
+    if full_durations:
+        result["median_routing_duration_full"] = (
+            statistics.median(full_durations)
+        )
     write_json(directory / "summary.json", result)
     return result

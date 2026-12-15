@@ -25,6 +25,7 @@ import statistics
 import sys
 import threading
 import time
+import subprocess
 
 import requests
 
@@ -170,12 +171,39 @@ def run_one(arm, seed, options):
         initial.update(Static.parse_knobs(arm))
 
     run = DockerRun(directory, seed, FINAL_STEP, options["crowdnav_dir"], options["crowdnav_image"],
-                    options["api_image"], initial=initial, scenario=options["scenario"])
+                    options["api_image"], initial=initial, scenario=options["scenario"], protect_population=(options["release_checkout"] is None))
 
     try:
         run.start().close()
-        exemplar = options["exemplar_class"](run.endpoint)
-        drive(arm, exemplar, options)
+
+        release_checkout = options["release_checkout"]
+
+        if release_checkout is not None:
+            env = dict(os.environ)
+            env["CROWDNAV_ENDPOINT"] = run.endpoint
+
+            strategy = "baseline" if arm == "baseline" else "cc3"
+
+            with (directory / "strategy.log").open("w") as log:
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "-u",
+                        str(release_checkout / "run_challenge.py"),
+                        "--strategy",
+                        strategy
+                    ],
+                    cwd=release_checkout,
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    timeout=1200,
+                    check=True
+                )
+        else:
+            exemplar = options["exemplar_class"](run.endpoint)
+            drive(arm, exemplar, options)
+
         result = run.wait_finished()
 
         if arm.startswith("static:"):
@@ -195,7 +223,7 @@ def run_one(arm, seed, options):
                             f"{key}={actual[key]}, expected {value}"
                         )
 
-        summary = summarize(directory)
+        summary = summarize(directory, strict=options["release_checkout"] is not None)
 
     finally:
         run.close()
@@ -210,7 +238,10 @@ def run_one(arm, seed, options):
         trips=summary["trip_count"],
         p95=summary["p95_overhead"],
         teleports=summary["teleports"],
-        routing_duration=summary.get("median_routing_duration")
+        routing_duration=summary.get("median_routing_duration"),
+        routing_duration_full=summary.get("median_routing_duration_full"),
+        mean_routing_duration=summary.get("mean_routing_duration"),
+        population_violations=summary.get("population_violations", 0)
     )
 
     with results_lock, (options["output"] / "results.jsonl").open("a") as results:
@@ -224,15 +255,37 @@ def seed_range(text):
 
 
 def report(output):
-    rows = [json.loads(line) for line in (output / "results.jsonl").read_text().splitlines()]
-    groups = {}
-    for row in rows:
-        groups.setdefault((row["scenario"], row["arm"]), []).append(row)
-    print(f"{'scenario':10s} {'arm':40s} {'runs':>4s} {'median':>7s} {'routes':>8s}")
-    for (scenario, arm), group in sorted(groups.items()):
-        print(f"{scenario:10s} {arm:40s} {len(group):4d} {statistics.mean(g['median'] for g in group):7.3f} "
-              f"{statistics.mean(g['routes'] for g in group):8.0f}")
+    rows = [
+        json.loads(line)
+        for line in
+        (output / "results.jsonl").read_text().splitlines()
+    ]
 
+    print(
+        f"{'Scenario':32s} {'Arm':12s} {'Seed':>5s} "
+        f"{'Overhead':>9s} {'Routing':>8s} "
+        f"{'Routes':>8s} {'Trips':>6s}"
+    )
+
+    for row in sorted(
+        rows,
+        key=lambda r: (r["scenario"], r["seed"], r["arm"])
+    ):
+        routing = row.get("routing_duration")
+        routing = (
+            f"{routing:.2f}"
+            if routing is not None else "N/A"
+        )
+
+        print(
+            f"{row['scenario']:32s} "
+            f"{row['arm']:12s} "
+            f"{row['seed']:5d} "
+            f"{row['median']:9.4f} "
+            f"{routing:>8s} "
+            f"{row['routes']:8d} "
+            f"{row['trips']:6d}"
+        )
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -247,18 +300,34 @@ def main():
     parser.add_argument("--baseline-file", type=Path, help="the course cc3_baseline.py (for the baseline arm)")
     parser.add_argument("--upisas-repo", type=Path, help="the course UPISAS checkout (provides UPISAS.strategy)")
     parser.add_argument("--report-only", action="store_true")
+    parser.add_argument("--release-checkout", type=Path, help="Run the actual submission entry point")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     if args.report_only:
         return report(args.output)
     if args.crowdnav_dir is None or args.upisas_repo is None:
         parser.error("--crowdnav-dir (or $CROWDNAV_DIR) and --upisas-repo are required")
+    if args.release_checkout is not None:
+        args.release_checkout = args.release_checkout.resolve()
+
+        if not (args.release_checkout / "run_challenge.py").is_file():
+            parser.error("Invalid release checkout")
+
+        if any(a not in ("baseline", "release") for a in args.arm):
+            parser.error(
+                "Release evaluation supports baseline and release arms"
+            )
+
+    elif "release" in args.arm:
+        parser.error("Release arm requires --release-checkout")
+
     sys.path.insert(0, str(args.upisas_repo))
     scenario = json.loads(Path(args.scenario).read_text()) if args.scenario.endswith(".json") else args.scenario
     options = dict(output=args.output.resolve(), scenario=scenario, scenario_name=Path(args.scenario).stem,
                    crowdnav_dir=args.crowdnav_dir, crowdnav_image=args.crowdnav_image, api_image=args.api_image,
                    exemplar_class=load_module("release_exemplar", REPOSITORY / "UPISAS/exemplars/crowdnav.py").CrowdNav)
-    if "baseline" in args.arm:
+    options["release_checkout"] = args.release_checkout
+    if "baseline" in args.arm and args.release_checkout is None:
         if args.baseline_file is None:
             parser.error("the baseline arm needs --baseline-file")
         options["baseline_class"] = load_module("course_baseline", args.baseline_file).CC3Baseline
