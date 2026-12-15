@@ -195,7 +195,7 @@ def run_one(arm, seed, options):
                             f"{key}={actual[key]}, expected {value}"
                         )
 
-                summary = summarize(directory)
+        summary = summarize(directory)
 
     finally:
         run.close()

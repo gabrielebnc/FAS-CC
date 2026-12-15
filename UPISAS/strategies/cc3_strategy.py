@@ -303,8 +303,9 @@ class CC3Strategy(Strategy):
             self.settings = self.actor.settings
             print(f"[CC3] Loaded SAC model {self.actor.model_id}", flush=True)
         except Exception as exc:
-            self.actor, self.settings = None, Settings()
-            print(f"[CC3] No usable model ({exc}); holding the fixed start setting", flush=True)
+            raise RuntimeError(
+                f"Unable to load CC3 SAC model: {exc}"
+            ) from exc
         self.final_step = final_step
         self.reset()
 
