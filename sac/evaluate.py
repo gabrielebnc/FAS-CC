@@ -287,6 +287,86 @@ def report(output):
             f"{row['trips']:6d}"
         )
 
+    print("\nCC3 SCENARIO EVALUATION")
+    print("=" * 90)
+
+    for scenario in sorted({r["scenario"] for r in rows}):
+        scenario_rows = [
+            r for r in rows if r["scenario"] == scenario
+        ]
+
+        baseline = {
+            r["seed"]: r
+            for r in scenario_rows
+            if r["arm"] == "baseline"
+        }
+
+        arms = sorted({
+            r["arm"] for r in scenario_rows
+            if r["arm"] != "baseline"
+        })
+
+        print(f"\nScenario: {scenario}")
+
+        for arm in arms:
+            candidate = {
+                r["seed"]: r
+                for r in scenario_rows
+                if r["arm"] == arm
+            }
+
+            seeds = sorted(baseline.keys() & candidate.keys())
+
+            if not seeds:
+                print(f"{arm}: No paired baseline results")
+                continue
+
+            base_overhead = statistics.mean(
+                baseline[s]["median"] for s in seeds
+            )
+            base_routes = statistics.mean(
+                baseline[s]["routes"] for s in seeds
+            )
+
+            overhead = statistics.mean(
+                candidate[s]["median"] for s in seeds
+            )
+            routes = statistics.mean(
+                candidate[s]["routes"] for s in seeds
+            )
+
+            overhead_gain = 100 * (
+                1 - overhead / base_overhead
+            )
+            route_gain = 100 * (
+                1 - routes / base_routes
+            )
+
+            beats_baseline = (
+                overhead < base_overhead
+                and routes < base_routes
+            )
+
+            if len(seeds) < 5:
+                status = (
+                    "PRELIMINARY PASS" if beats_baseline
+                    else "PRELIMINARY FAIL"
+                )
+            else:
+                status = (
+                    "PASS" if beats_baseline else "FAIL"
+                )
+
+            print(
+                f"{arm:20s} "
+                f"Runs={len(seeds):2d} | "
+                f"Overhead={overhead:.4f} "
+                f"({overhead_gain:+.2f}% improvement) | "
+                f"Routes={routes:.0f} "
+                f"({route_gain:+.2f}% improvement) | "
+                f"{status}"
+            )
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--arm", action="append", required=True)

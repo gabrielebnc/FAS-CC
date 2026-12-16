@@ -1,0 +1,94 @@
+
+{
+  "environment": {
+  "decision_ticks": 100,
+  "observation_ticks": 200,
+  "reference_ticks": 600,
+  "overhead_scale": 2.7,
+  "completion_rate_scale": 0.3,
+  "population_scale": 750,
+  "reroute_min": 60,
+  "reroute_max": 130,
+  "start_reroute": 90,
+  "cutoff_min": 200,
+  "cutoff_max": 1000,
+  "cutoff": 600,
+  "route_random_sigma": 0.0,
+  "median_reference": 2.1,
+  "route_rate_budget": 0.0039,
+  "route_penalty": 0.1,
+  "reward_offset": 1.0,
+  "reward_scale": 10.0,
+  "retry_ticks": 20,
+  "max_attempts": 3
+},
+  "learner": {
+    "learning_rate": 0.0003,
+    "buffer_size": 50000,
+    "learning_starts": 32,
+    "batch_size": 32,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "train_freq": 1,
+    "gradient_steps": 4,
+    "ent_coef": "auto_0.1",
+    "target_entropy": -2.0,
+    "target_update_interval": 1,
+    "use_sde": false,
+    "optimize_memory_usage": false,
+    "device": "cpu",
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [32, 32],
+        "qf": [64, 64]
+      },
+      "n_critics": 2,
+      "share_features_extractor": false,
+      "optimizer_kwargs": {
+        "eps": 1e-08,
+        "weight_decay": 0,
+        "betas": [0.9, 0.999]
+      }
+    },
+    "replay_buffer_kwargs": {
+      "handle_timeout_termination": true
+    },
+    "n_steps": 5
+  },
+  "training": {
+    "rounds": 8,
+    "parallel": 6,
+    "warmup_episodes": 12,
+    "warmup_reroute": [60, 75, 90, 110, 130],
+    "warmup_freshness": [200, 400, 600, 800, 1000],
+    "exploration_hold_steps": 5,
+    "learning_starts": 100,
+    "updates_per_transition": 4,
+    "first_simulator_seed": 6000,
+    "learner_seed": 0,
+    "scenario_mix": {
+      "cc3_test": 0.0,
+      "top_load": 0.5,
+      "first_seed": 200000,
+      "families": {
+        "stable": 0.10,
+        "population_only": 0.20,
+        "blockage_only": 0.20,
+        "repeated_blockages": 0.20,
+        "combined": 0.30
+      }
+    },
+    "top_load_roads": [
+      "2846#6",
+      "2785#1",
+      "2846#5",
+      "2788#0",
+      "2846#4",
+      "gneE35",
+      "2785#0",
+      "gneE37",
+      "2743#0",
+      "2706#4"
+    ]
+  }
+}

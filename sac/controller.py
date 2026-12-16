@@ -263,28 +263,43 @@ def observation(window, reference, config, settings):
 
 
 def reward(window, routes, cars, settings):
-    """Continuous weighted objective for overhead and routing cost."""
-    median_overhead = window["overhead"] if window["overhead"] is not None else 30.0
-    budget = settings.route_rate_budget * cars * window["ticks"]
+    """Minimize trip overhead subject to a routing budget."""
+
+    median_overhead = (
+        window["overhead"]
+        if window["overhead"] is not None
+        else 30.0
+    )
+
+    budget = (
+        settings.route_rate_budget
+        * cars
+        * window["ticks"]
+    )
 
     if not math.isfinite(budget) or budget <= 0:
-        raise RuntimeError("Routing budget must be positive in a reward window")
+        raise RuntimeError(
+            "Routing budget must be positive in a reward window"
+        )
 
     normalized = median_overhead / settings.median_reference
     route_ratio = routes / budget
     excess = max(0.0, route_ratio - 1.0)
 
-    raw = -0.7 * normalized - settings.route_penalty * route_ratio
+    raw = (
+        -normalized
+        - settings.route_penalty * excess
+    )
 
     return dict(
-        reward=(raw + settings.reward_offset) * settings.reward_scale,
+        reward=(raw + settings.reward_offset)
+               * settings.reward_scale,
         normalized_median=normalized,
         route_ratio=route_ratio,
         route_excess=excess,
         routes=routes,
         mean_cars=cars
     )
-
 
 def dense(layer, values):
     return [sum(w * x for w, x in zip(row, values)) + bias for row, bias in zip(layer["weight"], layer["bias"])]

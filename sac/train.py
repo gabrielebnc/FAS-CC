@@ -447,6 +447,69 @@ def train(args):
                 stats.update(mean_return=float(np.mean([sum(t["reward"] for t in r["transitions"]) for r in results])),
                              mean_median_overhead=float(np.mean([r["summary"]["median_overhead"] for r in results])),
                              mean_routes=float(np.mean([r["summary"]["routes"] for r in results])))
+            if results and model._n_updates > 0:
+                states = np.asarray([
+                    t["state"]
+                    for result in results
+                    for t in result["transitions"]
+                ], dtype=np.float32)
+
+                actions, _ = model.predict(
+                    states,
+                    deterministic=True
+                )
+
+                configs = [
+                    action_configuration(action, {}, settings)
+                    for action in actions
+                ]
+
+                intervals = np.asarray([
+                    c["re_route_every_ticks"]
+                    for c in configs
+                ])
+
+                freshness = np.asarray([
+                    c["freshness_cut_off_value"]
+                    for c in configs
+                ])
+
+                route_ratios = np.asarray([
+                    t["route_ratio"]
+                    for result in results
+                    for t in result["transitions"]
+                ])
+
+                stats["actor_diagnostics"] = {
+                    "reroute_mean": float(intervals.mean()),
+                    "reroute_std": float(intervals.std()),
+                    "reroute_min": int(intervals.min()),
+                    "reroute_max": int(intervals.max()),
+
+                    "reroute_low_saturation": float(
+                        np.mean(actions[:, 0] <= -0.9)
+                    ),
+                    "reroute_high_saturation": float(
+                        np.mean(actions[:, 0] >= 0.9)
+                    ),
+
+                    "freshness_mean": float(freshness.mean()),
+                    "freshness_std": float(freshness.std()),
+                    "freshness_min": int(freshness.min()),
+                    "freshness_max": int(freshness.max()),
+
+                    "freshness_low_saturation": float(
+                        np.mean(actions[:, 1] <= -0.9)
+                    ),
+                    "freshness_high_saturation": float(
+                        np.mean(actions[:, 1] >= 0.9)
+                    ),
+
+                    "route_ratio_mean": float(route_ratios.mean()),
+                    "budget_violation_fraction": float(
+                        np.mean(route_ratios > 1.0)
+                    )
+                }
             rounds.write(json.dumps(stats, allow_nan=False) + "\n")
             print(json.dumps(stats), flush=True)
             if not added:
