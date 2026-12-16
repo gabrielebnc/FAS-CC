@@ -8,10 +8,11 @@ import requests
 class CrowdNav:
     def __init__(self, base_endpoint="http://localhost:8080"):
         self.base_endpoint = base_endpoint.rstrip("/")
+        self.session = requests.Session()  # reuse one connection for the frequent polling
 
     def snapshot(self):
         """Retrieve and validate the latest monitoring snapshot."""
-        response = requests.get(f"{self.base_endpoint}/monitor/", timeout=5)
+        response = self.session.get(f"{self.base_endpoint}/monitor/", timeout=5)
         response.raise_for_status()
         data = response.json()
         if not isinstance(data, dict):
@@ -25,7 +26,7 @@ class CrowdNav:
 
     def apply(self, configuration):
         """Submit a complete configuration through CrowdNav's standard execute endpoint."""
-        response = requests.put(f"{self.base_endpoint}/execute/", json=configuration, timeout=5)
+        response = self.session.put(f"{self.base_endpoint}/execute/", json=configuration, timeout=5)
         response.raise_for_status()
         result = response.json()
         if not isinstance(result, dict) or result.get("status") != "success":
@@ -53,5 +54,5 @@ class CrowdNav:
                 previous_step = None
                 reason = str(exc)
             print(f"Waiting for CrowdNav: {reason}", flush=True)
-            time.sleep(0.25)
+            time.sleep(0.03)
         raise TimeoutError(f"CrowdNav did not become ready at {self.base_endpoint}: {reason}")
