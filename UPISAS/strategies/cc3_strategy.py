@@ -13,7 +13,6 @@ import json
 import math
 from pathlib import Path
 
-import requests
 from UPISAS.strategy import Strategy
 
 
@@ -51,6 +50,10 @@ def log_scale(value, low, high):
     return max(-1.0, min(1.0, 2 * math.log(value / low) / math.log(high / low) - 1))
 
 
+def dense(layer, values):
+    return [sum(w * x for w, x in zip(row, values)) + bias for row, bias in zip(layer["weight"], layer["bias"])]
+
+
 class FrozenActor:
     """Two ReLU layers and a deterministic tanh output, with the exported settings."""
 
@@ -83,10 +86,6 @@ class FrozenActor:
         action = math.tanh(dense(head, values)[0])
         s = self.settings
         return round(s.reroute_min * (s.reroute_max / s.reroute_min) ** ((action + 1) / 2))
-
-
-def dense(layer, values):
-    return [sum(w * x for w, x in zip(row, values)) + bias for row, bias in zip(layer["weight"], layer["bias"])]
 
 
 @dataclass(frozen=True)
@@ -253,9 +252,6 @@ class CC3Strategy(Strategy):
             self.next_attempt = step + self.settings.retry_ticks
             self.exemplar.apply(payload)
             return True
-        except (requests.RequestException, RuntimeError, ValueError) as exc:
+        except Exception as exc:  # a failed attempt is retried after retry_ticks
             print(f"[CC3] Command attempt {self.attempts} failed: {exc}", flush=True)
-            return False
-        except Exception as exc:
-            print(f"[CC3] Unexpected execute failure: {exc}", flush=True)
             return False

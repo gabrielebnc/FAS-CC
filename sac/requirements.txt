@@ -1,8 +1,0 @@
-# Training and export only. Deploying the strategy needs none of these (see ../README.md).
-# Python 3.10 or newer; the reference run used 3.12.7. Versions match the run that produced the
-# deployed model. Docker with the Compose plugin is also required (see README.md).
-stable-baselines3==2.9.2
-torch==2.15.0
-gymnasium==1.4.0
-numpy==2.5.5
-requests==2.34.2
